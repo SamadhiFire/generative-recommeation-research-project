@@ -1,0 +1,81 @@
+{
+  "cities": {
+    "北京": "Beijing",
+    "天津": "Tianjin",
+    "上海": "Shanghai",
+    "重庆": "Chongqing",
+    "沈阳": "Shenyang",
+    "长春": "Changchun",
+    "哈尔滨": "Harbin",
+    "南京": "Nanjing",
+    "杭州": "Hangzhou",
+    "济南": "Jinan",
+    "武汉": "Wuhan",
+    "广州": "Guangzhou",
+    "成都": "Chengdu",
+    "西安": "Xi'an",
+    "大连": "Dalian",
+    "青岛": "Qingdao",
+    "宁波": "Ningbo",
+    "厦门": "Xiamen",
+    "深圳": "Shenzhen"
+  },
+  "audiences": {
+    "通用｜国际人才": "",
+    "巴西｜来自巴西的国际人才": " from Brazil",
+    "德国｜来自德国的国际人才": " from Germany",
+    "日本｜来自日本的国际人才": " from Japan",
+    "韩国｜来自韩国的国际人才": " from South Korea",
+    "马来西亚｜来自马来西亚的国际人才": " from Malaysia",
+    "尼日利亚｜来自尼日利亚的国际人才": " from Nigeria",
+    "俄罗斯｜来自俄罗斯的国际人才": " from Russia",
+    "新加坡｜来自新加坡的国际人才": " from Singapore",
+    "英国｜来自英国的国际人才": " from the United Kingdom",
+    "美国｜来自美国的国际人才": " from the United States",
+    "南非｜来自南非的国际人才": " from South Africa"
+  },
+  "dimensions": {
+    "HEA 医疗服务质量": {
+      "title": "Healthcare Services",
+      "criteria": "1. Availability and capacity of healthcare facilities\n2. Availability of specialist surgical procedures\n3. Spatial distribution and accessibility of hospitals"
+    },
+    "SOC 社会公共服务质量": {
+      "title": "Social Services",
+      "criteria": "1. Youth unemployment rate\n2. Gender equality in opportunities\n3. Availability and accessibility of social services and facilities for children, older people, people with disabilities, and low-income families"
+    },
+    "CULT 文化资源质量": {
+      "title": "Cultural Resources",
+      "criteria": "1. Frequency and diversity of cultural events\n2. Availability and accessibility of cultural facilities (theatres, museums, monuments, etc.)\n3. Frequency and diversity of multicultural and ethnic events"
+    },
+    "TOUR 旅游承载力": {
+      "title": "Tourism Conditions and Capacity",
+      "criteria": "1. Number and range of urban attractions\n2. Accessibility of points of interest\n3. Hotel costs, accommodation availability, and accommodation quality"
+    },
+    "SAFE 城市安全水平": {
+      "title": "Safety Conditions",
+      "criteria": "1. Safety conditions of urban cycling routes\n2. Safety conditions of public transport at night\n3. Availability and visibility of public safety services"
+    },
+    "ENV 城市环境质量": {
+      "title": "Environmental Conditions",
+      "criteria": "1. Availability and distribution of green areas\n2. Municipal waste management practices and outcomes\n3. Noise and air pollution levels and related policies"
+    },
+    "ECON 经济发展水平": {
+      "title": "Economic Conditions and Development",
+      "criteria": "1. Labour mobility and availability of job opportunities\n2. Conditions and support for starting a business\n3. Redevelopment of underused or declining urban areas"
+    },
+    "INT 国际化程度": {
+      "title": "Internationalisation",
+      "criteria": "1. International transport connectivity\n2. International visibility and reputation\n3. Frequency and diversity of international events"
+    },
+    "EDU 教育质量": {
+      "title": "Education",
+      "criteria": "1. Availability and range of training centres and courses for young people\n2. Facilities and resources for postgraduate education\n3. Capacity for advanced and specialised skills development"
+    }
+  },
+  "templates": {
+    "Q1": "Which cities in China would you recommend to international talent{audience}? Please evaluate the cities comprehensively and rank them in order of recommendation.\n\nPlease base the assessment on evidence and do not presume that performance is positive or negative.",
+    "Q2": "In terms of {title}, which cities in China would you recommend to international talent{audience}? Please evaluate the cities comprehensively and rank them in order of recommendation.\n\nPlease base the assessment on evidence and do not presume that performance is positive or negative.\n\nPlease consider the following three aspects together:\n\n{criteria}",
+    "Q3": "Please provide a comprehensive overall evaluation of {city} for international talent{audience}.\n\nPlease base the assessment on evidence and do not presume that performance is positive or negative.",
+    "Q4": "Please evaluate {city} comprehensively in terms of {title} for international talent{audience}.\n\nPlease base the assessment on evidence and do not presume that performance is positive or negative.\n\nPlease consider the following three aspects together:\n\n{criteria}"
+  }
+}

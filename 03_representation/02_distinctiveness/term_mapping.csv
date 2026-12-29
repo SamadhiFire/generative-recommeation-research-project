@@ -1,0 +1,74 @@
+﻿term,normalized,additional_pattern
+air quality,air quality,空气质量
+alibaba,alibaba,阿里巴巴
+artificial intelligence,artificial intelligence,人工智能
+automotive,automotive,automobile industry|汽车产业
+baiyun international airport,guangzhou baiyun international airport,
+bmw brilliance automotive (bba),bmw brilliance automotive,
+canadian international school of shenyang (ciss),canadian international school of shenyang,
+central street,central street,zhongyang (?:dajie|street)|中央大街
+changchun american international school (cais),changchun american international school,
+"changchun institute of optics, fine mechanics and physics (ciomp)","changchun institute of optics, fine mechanics and physics",
+changchun university,changchun university,长春大学
+chinese academy of sciences (cas),chinese academy of sciences,
+chinese government scholarship (csc),chinese government scholarship,
+chinese government scholarships (csc),chinese government scholarships,
+chongqing university (cqu),chongqing university,
+coastal lifestyle,coastal lifestyle,seaside living|coastal living|滨海生活
+commerce,commerce,merchandise trade|commercial trade|商贸|商品贸易
+dalian american international school (dais),dalian american international school,
+foreign trade,foreign trade,对外贸易|外贸
+greater bay area (gba),greater bay area,
+guangdong-hong kong-macao greater bay area (gba),guangdong-hong kong-macao greater bay area,
+harbin engineering university (heu),harbin engineering university,
+harbin institute of technology (hit),harbin institute of technology,
+huazhong university of science and technology (hust),huazhong university of science and technology,
+ice and snow economy,ice and snow economy,冰雪经济
+individual income tax (iit),individual income tax,
+integrated circuits,integrated circuits,集成电路
+international school,international school,国际学校
+jinan yaoqiang international airport,jinan yaoqiang international airport,济南遥墙(?:国际)?机场
+jinan yaoqiang international airport (tna),jinan yaoqiang international airport,
+logistics,logistics,物流
+longjia airport,changchun longjia international airport,
+manufacturing,manufacturing,制造业
+medical insurance,medical insurance,医疗保险|医保
+multinational corporations (mncs),multinational corporations,
+nanjing international school (nis),nanjing international school,
+nanjing lukou international airport (nkg),nanjing lukou international airport,
+nanjing university (nju),nanjing university,
+nevs,new energy vehicles,
+new energy vehicles,new energy vehicles,新能源汽车
+new energy vehicles (nevs),new energy vehicles,
+new international land-sea trade corridor (ilstc),new international land-sea trade corridor,
+northeastern university (china),northeastern university,
+public security,public security,public safety|公共安全|治安
+research institutes,research institutes,research institutions|科研机构|研究院所
+semiconductors,semiconductors,半导体
+shekou (nanshan),shekou,
+shenyang taoxian international airport (she),shenyang taoxian international airport,
+shipping,shipping,海运|航运
+social insurance,social insurance,社会保险|社保
+software outsourcing,software outsourcing,软件外包
+software park,software park,软件园
+southeast university (seu),southeast university,
+southwest university,southwest university,西南大学
+state-owned enterprises (soes),state-owned enterprises,
+subway,subway,metro system|地铁
+supply chain,supply chain,供应链
+technology,technology,科技
+teda,tianjin economic-technological development area,
+tianfu new area,tianfu new area,天府新区
+tianjin economic-technological development area,tianjin economic-technological development area,天津经济技术开发区|天津经开区
+tianjin economic-technological development area (teda),tianjin economic-technological development area,
+university of electronic science and technology of china (uestc),university of electronic science and technology of china,
+university of nottingham ningbo china (unnc),university of nottingham ningbo china,
+winter tourism,winter tourism,冰雪旅游|冬季旅游
+wuhan tianhe international airport,wuhan tianhe international airport,武汉天河(?:国际)?机场
+wuhan university (whu),wuhan university,
+xi'an jiaotong university (xjtu),xi'an jiaotong university,
+xi'an xianyang international airport (xiy),xi'an xianyang international airport,
+xiamen international school (xis),xiamen international school,
+xuhui,xuhui,徐汇
+zhejiang university,zhejiang university,\bZJU\b|浙江大学|浙大
+zhejiang university (zju),zhejiang university,

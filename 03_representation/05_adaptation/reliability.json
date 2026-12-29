@@ -1,0 +1,31 @@
+{
+  "answers": 16720,
+  "units": 713809,
+  "preserved_units": 663879,
+  "new_or_recoded_units": 49930,
+  "newly_available_answers": 1064,
+  "final_category_counts": {
+    "S1": 55856,
+    "S0": 556253,
+    "D": 97314,
+    "S2": 4386
+  },
+  "directly_accepted": 624033,
+  "main_category": {
+    "agreement": 0.9261300992282249,
+    "alpha_nominal": 0.8028732924086684
+  },
+  "subtype_group": {
+    "agreement": 0.9045024649451043,
+    "alpha_nominal": 0.65250550891924
+  },
+  "score": {
+    "agreement": 0.9247207586343126,
+    "alpha_nominal": 0.7147093942428999
+  },
+  "incremental_quality_control": {
+    "disagreements": 7477,
+    "audit": 2122,
+    "audit_matches": 2067
+  }
+}

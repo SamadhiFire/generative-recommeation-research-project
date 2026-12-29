@@ -1,0 +1,1829 @@
+{
+  "CULT-1-01": {
+    "name": "文化活动·全年频次",
+    "subject": "festival,event,performance,concert,exhibition,programme,programming,节庆,活动,演出,展览,音乐节,艺术节",
+    "aliases": "year-round,throughout the year,every month,全年,每月,year round,throughout the year,annual calendar,每年举办,全年举办",
+    "axis": "文化活动",
+    "alternative_pattern": "year.round (?:cultural|arts|performance)|cultural (?:events|programme|calendar).{0,40}throughout the year|全年.{0,8}(?:文化活动|演出)"
+  },
+  "CULT-1-02": {
+    "name": "文化活动·年度周期",
+    "subject": "festival,event,performance,concert,exhibition,programme,programming,节庆,活动,演出,展览,音乐节,艺术节",
+    "aliases": "annual,every year,each year,每年,年度",
+    "axis": "文化活动"
+  },
+  "CULT-1-03": {
+    "name": "文化活动·季节性",
+    "subject": "festival,event,performance,concert,exhibition,programme,programming,节庆,活动,演出,展览,音乐节,艺术节",
+    "aliases": "seasonal,summer,winter,季节,夏季,冬季",
+    "axis": "文化活动"
+  },
+  "CULT-1-04": {
+    "name": "文化活动·节假日集中",
+    "subject": "festival,event,performance,concert,exhibition,programme,programming,节庆,活动,演出,展览,音乐节,艺术节",
+    "aliases": "holiday,spring festival,national day,节假日,春节,国庆",
+    "axis": "文化活动"
+  },
+  "CULT-1-05": {
+    "name": "文化活动·演艺戏剧",
+    "subject": "festival,event,performance,concert,exhibition,programme,programming,节庆,活动,演出,展览,音乐节,艺术节",
+    "aliases": "theatre,theater,drama,opera,戏剧,戏曲,歌剧,stage play,performing arts,话剧,舞台剧",
+    "axis": "文化活动"
+  },
+  "CULT-1-06": {
+    "name": "文化活动·现场音乐",
+    "subject": "festival,event,performance,concert,exhibition,programme,programming,节庆,活动,演出,展览,音乐节,艺术节",
+    "aliases": "music,orchestra,jazz,symphon,音乐,乐团,orchestra,recital,gig,演唱会,音乐会,交响乐",
+    "axis": "文化活动",
+    "alternative_pattern": "(?:symphony|orchestral|live music|classical music|chamber music) (?:concert|performance|season|festival)|音乐会|交响乐演出"
+  },
+  "CULT-1-07": {
+    "name": "文化活动·舞蹈艺术",
+    "subject": "festival,event,performance,concert,exhibition,programme,programming,节庆,活动,演出,展览,音乐节,艺术节",
+    "aliases": "dance,ballet,舞蹈,芭蕾,ballet,choreography,芭蕾",
+    "axis": "文化活动",
+    "alternative_pattern": "ballet (?:performance|show|season)|舞蹈演出|芭蕾舞剧"
+  },
+  "CULT-1-08": {
+    "name": "文化活动·影视放映",
+    "subject": "festival,event,performance,concert,exhibition,programme,programming,节庆,活动,演出,展览,音乐节,艺术节",
+    "aliases": "film,cinema,电影,影展,film screening,film showcase,展映",
+    "axis": "文化活动",
+    "alternative_pattern": "film screenings?|screenings? of .{0,20}films|电影展映|电影放映"
+  },
+  "CULT-1-09": {
+    "name": "文化活动·美术展览",
+    "subject": "festival,event,performance,concert,exhibition,programme,programming,节庆,活动,演出,展览,音乐节,艺术节",
+    "aliases": "visual art,art exhibition,biennal,美术,双年展,艺术展,photography exhibition,art biennale,摄影展,双年展",
+    "axis": "文化活动",
+    "alternative_pattern": "(?:photography|fine art|art|watercolour) (?:exhibition|biennal)|摄影展|美术展"
+  },
+  "CULT-1-10": {
+    "name": "文化活动·书展文学",
+    "subject": "festival,event,performance,concert,exhibition,programme,programming,节庆,活动,演出,展览,音乐节,艺术节",
+    "aliases": "book fair,literature,literary,书展,文学,literary festival,book fair,书展,读书节",
+    "axis": "文化活动",
+    "alternative_pattern": "literary festival|international book fair|书展|读书节"
+  },
+  "CULT-1-11": {
+    "name": "文化活动·传统民俗",
+    "subject": "festival,event,performance,concert,exhibition,programme,programming,节庆,活动,演出,展览,音乐节,艺术节",
+    "aliases": "folk,traditional,heritage,民俗,传统,非遗,intangible cultural heritage,temple fair,folk custom,非物质文化遗产,庙会",
+    "axis": "文化活动",
+    "alternative_pattern": "temple fairs?|folk (?:arts|festival|performance)|庙会|民俗活动"
+  },
+  "CULT-1-12": {
+    "name": "文化活动·冰雪文化",
+    "subject": "festival,event,performance,concert,exhibition,programme,programming,节庆,活动,演出,展览,音乐节,艺术节",
+    "aliases": "ice and snow,ice festival,snow festival,冰雪",
+    "axis": "文化活动"
+  },
+  "CULT-1-13": {
+    "name": "文化活动·公共惠民",
+    "subject": "festival,event,performance,concert,exhibition,programme,programming,节庆,活动,演出,展览,音乐节,艺术节",
+    "aliases": "free admission,free entry,free performance,公益,惠民,免费",
+    "axis": "文化活动"
+  },
+  "CULT-2-01": {
+    "name": "文化设施·免费开放",
+    "subject": "museum,library,libraries,theatre,theater,monument,gallery,cultural cent,heritage site,博物,图书馆,剧院,纪念,美术馆,文化馆,遗产",
+    "aliases": "free admission,free entry,free of charge,free access,免票,免费",
+    "axis": "文化设施"
+  },
+  "CULT-2-02": {
+    "name": "文化设施·预约制度",
+    "subject": "museum,library,libraries,theatre,theater,monument,gallery,cultural cent,heritage site,博物,图书馆,剧院,纪念,美术馆,文化馆,遗产",
+    "aliases": "reservation,booking,book in advance,预约",
+    "axis": "文化设施"
+  },
+  "CULT-2-03": {
+    "name": "文化设施·证件门槛",
+    "subject": "museum,library,libraries,theatre,theater,monument,gallery,cultural cent,heritage site,博物,图书馆,剧院,纪念,美术馆,文化馆,遗产",
+    "aliases": "passport,real-name,id card,护照,实名,身份证,identity document,real name,id card,实名",
+    "axis": "文化设施"
+  },
+  "CULT-2-04": {
+    "name": "文化设施·开放时段",
+    "subject": "museum,library,libraries,theatre,theater,monument,gallery,cultural cent,heritage site,博物,图书馆,剧院,纪念,美术馆,文化馆,遗产",
+    "aliases": "opening hours,evening,closed on,夜间,延时,开放时间",
+    "axis": "文化设施"
+  },
+  "CULT-2-05": {
+    "name": "文化设施·语言服务",
+    "subject": "museum,library,libraries,theatre,theater,monument,gallery,cultural cent,heritage site,博物,图书馆,剧院,纪念,美术馆,文化馆,遗产",
+    "aliases": "english,bilingual,multilingual,translation,英文,英语,双语,多语",
+    "axis": "文化设施"
+  },
+  "CULT-2-06": {
+    "name": "文化设施·无障碍",
+    "subject": "museum,library,libraries,theatre,theater,monument,gallery,cultural cent,heritage site,博物,图书馆,剧院,纪念,美术馆,文化馆,遗产",
+    "aliases": "wheelchair,barrier-free,disabilit,无障碍,轮椅,step free,barrier free,轮椅",
+    "axis": "文化设施"
+  },
+  "CULT-2-07": {
+    "name": "文化设施·轨道可达",
+    "subject": "museum,library,libraries,theatre,theater,monument,gallery,cultural cent,heritage site,博物,图书馆,剧院,纪念,美术馆,文化馆,遗产",
+    "aliases": "metro,subway,地铁,subway,underground rail,轨道交通",
+    "axis": "文化设施"
+  },
+  "CULT-2-08": {
+    "name": "文化设施·区县分布",
+    "subject": "museum,library,libraries,theatre,theater,monument,gallery,cultural cent,heritage site,博物,图书馆,剧院,纪念,美术馆,文化馆,遗产",
+    "aliases": "district,suburb,peripher,区县,郊区,各区",
+    "axis": "文化设施"
+  },
+  "CULT-2-09": {
+    "name": "文化设施·中心集聚",
+    "subject": "museum,library,libraries,theatre,theater,monument,gallery,cultural cent,heritage site,博物,图书馆,剧院,纪念,美术馆,文化馆,遗产",
+    "aliases": "concentrat,central,cluster,downtown,集中,市中心",
+    "axis": "文化设施"
+  },
+  "CULT-2-10": {
+    "name": "文化设施·社区覆盖",
+    "subject": "museum,library,libraries,theatre,theater,monument,gallery,cultural cent,heritage site,博物,图书馆,剧院,纪念,美术馆,文化馆,遗产",
+    "aliases": "community,neighbourhood,neighborhood,社区",
+    "axis": "文化设施"
+  },
+  "CULT-2-11": {
+    "name": "文化设施·世界遗产",
+    "subject": "museum,library,libraries,theatre,theater,monument,gallery,cultural cent,heritage site,博物,图书馆,剧院,纪念,美术馆,文化馆,遗产",
+    "aliases": "unesco,world heritage,世界遗产",
+    "axis": "文化设施"
+  },
+  "CULT-2-12": {
+    "name": "文化设施·历史保护",
+    "subject": "museum,library,libraries,theatre,theater,monument,gallery,cultural cent,heritage site,博物,图书馆,剧院,纪念,美术馆,文化馆,遗产",
+    "aliases": "historic,archaeolog,ancient,历史,考古,古迹",
+    "axis": "文化设施"
+  },
+  "CULT-2-13": {
+    "name": "文化设施·工业遗产",
+    "subject": "museum,library,libraries,theatre,theater,monument,gallery,cultural cent,heritage site,博物,图书馆,剧院,纪念,美术馆,文化馆,遗产",
+    "aliases": "industrial,工业遗产",
+    "axis": "文化设施"
+  },
+  "CULT-2-14": {
+    "name": "文化设施·数字服务",
+    "subject": "museum,library,libraries,theatre,theater,monument,gallery,cultural cent,heritage site,博物,图书馆,剧院,纪念,美术馆,文化馆,遗产",
+    "aliases": "digital,online,app-based,线上,数字",
+    "axis": "文化设施"
+  },
+  "CULT-3-01": {
+    "name": "多元文化·艺术节交流",
+    "subject": "international,multicultural,cross-cultural,ethnic,minority,foreign,国际,多元文化,跨文化,民族,外籍",
+    "aliases": "arts festival,art festival,艺术节",
+    "axis": "多元文化"
+  },
+  "CULT-3-02": {
+    "name": "多元文化·音乐交流",
+    "subject": "international,multicultural,cross-cultural,ethnic,minority,foreign,国际,多元文化,跨文化,民族,外籍",
+    "aliases": "music,concert,音乐,音乐会",
+    "axis": "多元文化"
+  },
+  "CULT-3-03": {
+    "name": "多元文化·电影交流",
+    "subject": "international,multicultural,cross-cultural,ethnic,minority,foreign,国际,多元文化,跨文化,民族,外籍",
+    "aliases": "film,cinema,电影,影展",
+    "axis": "多元文化"
+  },
+  "CULT-3-04": {
+    "name": "多元文化·民俗展示",
+    "subject": "international,multicultural,cross-cultural,ethnic,minority,foreign,国际,多元文化,跨文化,民族,外籍",
+    "aliases": "folk,traditional,民俗,传统",
+    "axis": "多元文化"
+  },
+  "CULT-3-05": {
+    "name": "多元文化·多国参与",
+    "subject": "international,multicultural,cross-cultural,ethnic,minority,foreign,国际,多元文化,跨文化,民族,外籍",
+    "aliases": "countries,nations,delegation,多国,国家和地区",
+    "axis": "多元文化"
+  },
+  "CULT-3-06": {
+    "name": "多元文化·高校交流",
+    "subject": "international,multicultural,cross-cultural,ethnic,minority,foreign,国际,多元文化,跨文化,民族,外籍",
+    "aliases": "university,universities,student,大学,高校,学生,campus,universities,college students,院校,高校学生",
+    "axis": "多元文化",
+    "alternative_pattern": "(?:universit\\w+|college|campus).{0,80}(?:international cultural|multicultural|cross.cultural|student exchange|international student festival)|(?:international cultural|multicultural|cross.cultural|international student festival).{0,80}(?:universit\\w+|campus)|高校.{0,20}(?:文化交流|国际文化节)"
+  },
+  "CULT-3-07": {
+    "name": "多元文化·领事机构参与",
+    "subject": "international,multicultural,cross-cultural,ethnic,minority,foreign,国际,多元文化,跨文化,民族,外籍",
+    "aliases": "consulat,embass,领事,使馆",
+    "axis": "多元文化"
+  },
+  "CULT-3-08": {
+    "name": "多元文化·文化展演",
+    "subject": "international,multicultural,cross-cultural,ethnic,minority,foreign,国际,多元文化,跨文化,民族,外籍",
+    "aliases": "performance,showcase,exhibition,展演,演出,展览",
+    "axis": "多元文化"
+  },
+  "CULT-3-09": {
+    "name": "多元文化·社区参与",
+    "subject": "international,multicultural,cross-cultural,ethnic,minority,foreign,国际,多元文化,跨文化,民族,外籍",
+    "aliases": "community,resident,社区,居民",
+    "axis": "多元文化"
+  },
+  "CULT-3-10": {
+    "name": "多元文化·少数民族活动",
+    "subject": "international,multicultural,cross-cultural,ethnic,minority,foreign,国际,多元文化,跨文化,民族,外籍",
+    "aliases": "minority festival,ethnic festival,ethnic group,民族节,少数民族",
+    "axis": "多元文化"
+  },
+  "CULT-3-11": {
+    "name": "多元文化·语言交流",
+    "subject": "international,multicultural,cross-cultural,ethnic,minority,foreign,国际,多元文化,跨文化,民族,外籍",
+    "aliases": "language exchange,conversation,语言交流",
+    "axis": "多元文化"
+  },
+  "CULT-3-12": {
+    "name": "多元文化·定期举办",
+    "subject": "international,multicultural,cross-cultural,ethnic,minority,foreign,国际,多元文化,跨文化,民族,外籍",
+    "aliases": "annual,regularly,every year,年度,定期,每年",
+    "axis": "多元文化"
+  },
+  "ECON-1-01": {
+    "name": "就业与流动·制造业岗位",
+    "subject": "job,employ,labour,labor,hiring,recruit,workforce,career,就业,招聘,劳动力,工作岗位,职业",
+    "aliases": "manufactur,factory,industrial,制造,工业",
+    "axis": "就业与流动"
+  },
+  "ECON-1-02": {
+    "name": "就业与流动·数字岗位",
+    "subject": "job,employ,labour,labor,hiring,recruit,workforce,career,就业,招聘,劳动力,工作岗位,职业",
+    "aliases": "software,technology,digital,internet,信息技术,数字,互联网",
+    "axis": "就业与流动"
+  },
+  "ECON-1-03": {
+    "name": "就业与流动·金融岗位",
+    "subject": "job,employ,labour,labor,hiring,recruit,workforce,career,就业,招聘,劳动力,工作岗位,职业",
+    "aliases": "finance,financial,banking,金融,银行",
+    "axis": "就业与流动"
+  },
+  "ECON-1-04": {
+    "name": "就业与流动·研发岗位",
+    "subject": "job,employ,labour,labor,hiring,recruit,workforce,career,就业,招聘,劳动力,工作岗位,职业",
+    "aliases": "research,r&d,科研,研发",
+    "axis": "就业与流动"
+  },
+  "ECON-1-05": {
+    "name": "就业与流动·教育岗位",
+    "subject": "job,employ,labour,labor,hiring,recruit,workforce,career,就业,招聘,劳动力,工作岗位,职业",
+    "aliases": "teaching,education,university,教学,教育,高校",
+    "axis": "就业与流动"
+  },
+  "ECON-1-06": {
+    "name": "就业与流动·服务业岗位",
+    "subject": "job,employ,labour,labor,hiring,recruit,workforce,career,就业,招聘,劳动力,工作岗位,职业",
+    "aliases": "service sector,services,tourism,服务业,旅游",
+    "axis": "就业与流动"
+  },
+  "ECON-1-07": {
+    "name": "就业与流动·贸易物流",
+    "subject": "job,employ,labour,labor,hiring,recruit,workforce,career,就业,招聘,劳动力,工作岗位,职业",
+    "aliases": "trade,logistics,shipping,port-related,贸易,物流,航运",
+    "axis": "就业与流动"
+  },
+  "ECON-1-08": {
+    "name": "就业与流动·人才短缺",
+    "subject": "job,employ,labour,labor,hiring,recruit,workforce,career,就业,招聘,劳动力,工作岗位,职业",
+    "aliases": "shortage,scarcity,high demand,紧缺,短缺",
+    "axis": "就业与流动"
+  },
+  "ECON-1-09": {
+    "name": "就业与流动·岗位竞争",
+    "subject": "job,employ,labour,labor,hiring,recruit,workforce,career,就业,招聘,劳动力,工作岗位,职业",
+    "aliases": "competition,competitive,竞争",
+    "axis": "就业与流动"
+  },
+  "ECON-1-10": {
+    "name": "就业与流动·薪资待遇",
+    "subject": "job,employ,labour,labor,hiring,recruit,workforce,career,就业,招聘,劳动力,工作岗位,职业",
+    "aliases": "salary,salaries,wage,pay level,薪资,工资,薪酬",
+    "axis": "就业与流动"
+  },
+  "ECON-1-11": {
+    "name": "就业与流动·语言要求",
+    "subject": "job,employ,labour,labor,hiring,recruit,workforce,career,就业,招聘,劳动力,工作岗位,职业",
+    "aliases": "mandarin,chinese language,chinese proficiency,中文,汉语,普通话",
+    "axis": "就业与流动"
+  },
+  "ECON-1-12": {
+    "name": "就业与流动·就业许可",
+    "subject": "job,employ,labour,labor,hiring,recruit,workforce,career,就业,招聘,劳动力,工作岗位,职业",
+    "aliases": "work permit,sponsor,visa,工作许可,签证",
+    "axis": "就业与流动"
+  },
+  "ECON-1-13": {
+    "name": "就业与流动·跨城流动",
+    "subject": "job,employ,labour,labor,hiring,recruit,workforce,career,就业,招聘,劳动力,工作岗位,职业",
+    "aliases": "mobility,commut,intercity,regional,跨城,流动,通勤",
+    "axis": "就业与流动"
+  },
+  "ECON-1-14": {
+    "name": "就业与流动·人才留用",
+    "subject": "job,employ,labour,labor,hiring,recruit,workforce,career,就业,招聘,劳动力,工作岗位,职业",
+    "aliases": "retention,retain,留才,留用,留住",
+    "axis": "就业与流动"
+  },
+  "ECON-2-01": {
+    "name": "创业支持·登记服务",
+    "subject": "startup,start-up,entrepreneur,business registration,company registration,founder,new business,创业,初创,企业注册,开办企业",
+    "aliases": "registrat,one-stop,licens,注册,一站式,执照",
+    "axis": "创业支持"
+  },
+  "ECON-2-02": {
+    "name": "创业支持·外资准入",
+    "subject": "startup,start-up,entrepreneur,business registration,company registration,founder,new business,创业,初创,企业注册,开办企业",
+    "aliases": "foreign-owned,foreign invest,negative list,外资,负面清单",
+    "axis": "创业支持"
+  },
+  "ECON-2-03": {
+    "name": "创业支持·创业签证",
+    "subject": "startup,start-up,entrepreneur,business registration,company registration,founder,new business,创业,初创,企业注册,开办企业",
+    "aliases": "visa,residence permit,work permit,签证,居留,工作许可",
+    "axis": "创业支持"
+  },
+  "ECON-2-04": {
+    "name": "创业支持·孵化器",
+    "subject": "startup,start-up,entrepreneur,business registration,company registration,founder,new business,创业,初创,企业注册,开办企业",
+    "aliases": "incubat,孵化",
+    "axis": "创业支持"
+  },
+  "ECON-2-06": {
+    "name": "创业支持·创业园区",
+    "subject": "startup,start-up,entrepreneur,business registration,company registration,founder,new business,创业,初创,企业注册,开办企业",
+    "aliases": "park,zone,district,园区,开发区",
+    "axis": "创业支持"
+  },
+  "ECON-2-07": {
+    "name": "创业支持·融资支持",
+    "subject": "startup,start-up,entrepreneur,business registration,company registration,founder,new business,创业,初创,企业注册,开办企业",
+    "aliases": "financ,funding,fundraising,融资,资金",
+    "axis": "创业支持"
+  },
+  "ECON-2-08": {
+    "name": "创业支持·风险投资",
+    "subject": "startup,start-up,entrepreneur,business registration,company registration,founder,new business,创业,初创,企业注册,开办企业",
+    "aliases": "venture capital,angel invest,vc funding,风投,风险投资,天使投资",
+    "axis": "创业支持"
+  },
+  "ECON-2-09": {
+    "name": "创业支持·补贴资助",
+    "subject": "startup,start-up,entrepreneur,business registration,company registration,founder,new business,创业,初创,企业注册,开办企业",
+    "aliases": "grant,subsid,incentive,补贴,资助,奖励",
+    "axis": "创业支持"
+  },
+  "ECON-2-10": {
+    "name": "创业支持·税费优惠",
+    "subject": "startup,start-up,entrepreneur,business registration,company registration,founder,new business,创业,初创,企业注册,开办企业",
+    "aliases": "tax,税",
+    "axis": "创业支持"
+  },
+  "ECON-2-11": {
+    "name": "创业支持·场地成本",
+    "subject": "startup,start-up,entrepreneur,business registration,company registration,founder,new business,创业,初创,企业注册,开办企业",
+    "aliases": "rent,office space,cowork,co-work,租金,办公,场地",
+    "axis": "创业支持"
+  },
+  "ECON-2-12": {
+    "name": "创业支持·导师辅导",
+    "subject": "startup,start-up,entrepreneur,business registration,company registration,founder,new business,创业,初创,企业注册,开办企业",
+    "aliases": "mentor,coaching,training,导师,培训",
+    "axis": "创业支持"
+  },
+  "ECON-2-13": {
+    "name": "创业支持·市场网络",
+    "subject": "startup,start-up,entrepreneur,business registration,company registration,founder,new business,创业,初创,企业注册,开办企业",
+    "aliases": "network,customer,supply chain,人脉,客户,供应链",
+    "axis": "创业支持"
+  },
+  "ECON-2-14": {
+    "name": "创业支持·合规负担",
+    "subject": "startup,start-up,entrepreneur,business registration,company registration,founder,new business,创业,初创,企业注册,开办企业",
+    "aliases": "compliance,regulatory,bureaucr,合规,监管,审批",
+    "axis": "创业支持"
+  },
+  "ECON-3-01": {
+    "name": "城市更新·老工业区",
+    "subject": "redevelop,renewal,regenerat,revitali,brownfield,reuse,repurpos,conversion,改造,更新,再开发,活化,再利用,盘活",
+    "aliases": "industrial,factory,factories,工业,厂房,工厂",
+    "axis": "城市更新"
+  },
+  "ECON-3-02": {
+    "name": "城市更新·滨水片区",
+    "subject": "redevelop,renewal,regenerat,revitali,brownfield,reuse,repurpos,conversion,改造,更新,再开发,活化,再利用,盘活",
+    "aliases": "waterfront,riverfront,riverside,harbour,harbor,滨水,滨江,港区",
+    "axis": "城市更新"
+  },
+  "ECON-3-03": {
+    "name": "城市更新·老旧小区",
+    "subject": "redevelop,renewal,regenerat,revitali,brownfield,reuse,repurpos,conversion,改造,更新,再开发,活化,再利用,盘活",
+    "aliases": "residential,neighbourhood,neighborhood,社区,小区",
+    "axis": "城市更新"
+  },
+  "ECON-3-04": {
+    "name": "城市更新·城中村",
+    "subject": "redevelop,renewal,regenerat,revitali,brownfield,reuse,repurpos,conversion,改造,更新,再开发,活化,再利用,盘活",
+    "aliases": "urban village,城中村",
+    "axis": "城市更新"
+  },
+  "ECON-3-05": {
+    "name": "城市更新·历史街区",
+    "subject": "redevelop,renewal,regenerat,revitali,brownfield,reuse,repurpos,conversion,改造,更新,再开发,活化,再利用,盘活",
+    "aliases": "historic,heritage,old town,历史,遗产,老城",
+    "axis": "城市更新"
+  },
+  "ECON-3-06": {
+    "name": "城市更新·低效土地",
+    "subject": "redevelop,renewal,regenerat,revitali,brownfield,reuse,repurpos,conversion,改造,更新,再开发,活化,再利用,盘活",
+    "aliases": "underused,underutil,inefficient land,idle,低效,闲置",
+    "axis": "城市更新"
+  },
+  "ECON-3-07": {
+    "name": "城市更新·创新空间",
+    "subject": "redevelop,renewal,regenerat,revitali,brownfield,reuse,repurpos,conversion,改造,更新,再开发,活化,再利用,盘活",
+    "aliases": "innovation,technology,science park,创新,科创,科技",
+    "axis": "城市更新"
+  },
+  "ECON-3-08": {
+    "name": "城市更新·文创转型",
+    "subject": "redevelop,renewal,regenerat,revitali,brownfield,reuse,repurpos,conversion,改造,更新,再开发,活化,再利用,盘活",
+    "aliases": "creative,cultural,art district,文创,文化,艺术",
+    "axis": "城市更新"
+  },
+  "ECON-3-09": {
+    "name": "城市更新·商业转型",
+    "subject": "redevelop,renewal,regenerat,revitali,brownfield,reuse,repurpos,conversion,改造,更新,再开发,活化,再利用,盘活",
+    "aliases": "commercial,retail,shopping,商业,购物",
+    "axis": "城市更新"
+  },
+  "ECON-3-10": {
+    "name": "城市更新·交通导向",
+    "subject": "redevelop,renewal,regenerat,revitali,brownfield,reuse,repurpos,conversion,改造,更新,再开发,活化,再利用,盘活",
+    "aliases": "transit,station,metro,轨道,地铁,车站",
+    "axis": "城市更新"
+  },
+  "ECON-3-11": {
+    "name": "城市更新·公共空间",
+    "subject": "redevelop,renewal,regenerat,revitali,brownfield,reuse,repurpos,conversion,改造,更新,再开发,活化,再利用,盘活",
+    "aliases": "green space,public space,parkland,公共空间,绿地",
+    "axis": "城市更新"
+  },
+  "ECON-3-12": {
+    "name": "城市更新·搬迁安置",
+    "subject": "redevelop,renewal,regenerat,revitali,brownfield,reuse,repurpos,conversion,改造,更新,再开发,活化,再利用,盘活",
+    "aliases": "relocation,displacement,resettlement,搬迁,安置",
+    "axis": "城市更新"
+  },
+  "EDU-1-01": {
+    "name": "青年培训·青年服务",
+    "subject": "training,course,vocational,apprentice,培训,课程,职业教育,学徒",
+    "aliases": "youth,young,graduate,青年,毕业生",
+    "axis": "青年培训"
+  },
+  "EDU-1-02": {
+    "name": "青年培训·职业院校",
+    "subject": "training,course,vocational,apprentice,培训,课程,职业教育,学徒",
+    "aliases": "college,school,院校,学校,vocational college,technical college,polytechnic,技工院校,技校",
+    "axis": "青年培训"
+  },
+  "EDU-1-03": {
+    "name": "青年培训·机构网络",
+    "subject": "training,course,vocational,apprentice,培训,课程,职业教育,学徒",
+    "aliases": "centre,center,institution,机构,中心",
+    "axis": "青年培训"
+  },
+  "EDU-1-04": {
+    "name": "青年培训·语言培训",
+    "subject": "training,course,vocational,apprentice,培训,课程,职业教育,学徒",
+    "aliases": "language,mandarin,chinese,语言,汉语,chinese courses,language course,汉语课",
+    "axis": "青年培训"
+  },
+  "EDU-1-05": {
+    "name": "青年培训·数字课程",
+    "subject": "training,course,vocational,apprentice,培训,课程,职业教育,学徒",
+    "aliases": "digital,software,programming,数字,编程",
+    "axis": "青年培训"
+  },
+  "EDU-1-06": {
+    "name": "青年培训·企业合作",
+    "subject": "training,course,vocational,apprentice,培训,课程,职业教育,学徒",
+    "aliases": "corporate,enterprise,employer,企业",
+    "axis": "青年培训"
+  },
+  "EDU-1-07": {
+    "name": "青年培训·补贴资助",
+    "subject": "training,course,vocational,apprentice,培训,课程,职业教育,学徒",
+    "aliases": "subsid,grant,free,补贴,免费",
+    "axis": "青年培训"
+  },
+  "EDU-1-08": {
+    "name": "青年培训·线上资源",
+    "subject": "training,course,vocational,apprentice,培训,课程,职业教育,学徒",
+    "aliases": "online,distance,线上,在线",
+    "axis": "青年培训"
+  },
+  "EDU-1-09": {
+    "name": "青年培训·见习实习",
+    "subject": "training,course,vocational,apprentice,培训,课程,职业教育,学徒",
+    "aliases": "internship,placement,实习,见习,work placement,internship,实习实训",
+    "axis": "青年培训"
+  },
+  "EDU-2-01": {
+    "name": "研究生资源·硕士学位",
+    "subject": "postgraduate,graduate school,master,phd,doctoral,研究生,硕士,博士",
+    "aliases": "master,硕士,msc,mba,硕士学位",
+    "axis": "研究生资源",
+    "alternative_pattern": "master[’']?s (?:degree|program|course)|硕士(?:学位|专业|项目)"
+  },
+  "EDU-2-02": {
+    "name": "研究生资源·博士培养",
+    "subject": "postgraduate,graduate school,master,phd,doctoral,研究生,硕士,博士",
+    "aliases": "phd,doctoral,博士,doctorate,ph.d,博士生",
+    "axis": "研究生资源",
+    "alternative_pattern": "doctoral (?:training|degree|program)|ph\\.?d (?:degree|program)|博士培养"
+  },
+  "EDU-2-03": {
+    "name": "研究生资源·英语授课",
+    "subject": "postgraduate,graduate school,master,phd,doctoral,研究生,硕士,博士",
+    "aliases": "english-taught,taught in english,english-medium,英语授课,英文授课,english medium,taught in english,全英文",
+    "axis": "研究生资源",
+    "alternative_pattern": "(?:graduate|master|phd|doctoral).{0,45}(?:english.taught|taught in english)|全英文.{0,8}(?:硕士|研究生)"
+  },
+  "EDU-2-04": {
+    "name": "研究生资源·导师资源",
+    "subject": "postgraduate,graduate school,master,phd,doctoral,研究生,硕士,博士",
+    "aliases": "supervisor,faculty,professor,导师,教授",
+    "axis": "研究生资源"
+  },
+  "EDU-2-05": {
+    "name": "研究生资源·奖学金",
+    "subject": "postgraduate,graduate school,master,phd,doctoral,研究生,硕士,博士",
+    "aliases": "scholarship,fellowship,奖学金",
+    "axis": "研究生资源"
+  },
+  "EDU-2-06": {
+    "name": "研究生资源·实验条件",
+    "subject": "postgraduate,graduate school,master,phd,doctoral,研究生,硕士,博士",
+    "aliases": "lab,research facilit,实验室,科研设施",
+    "axis": "研究生资源"
+  },
+  "EDU-2-08": {
+    "name": "研究生资源·科研平台",
+    "subject": "postgraduate,graduate school,master,phd,doctoral,研究生,硕士,博士",
+    "aliases": "research cent,platform,研究中心,平台",
+    "axis": "研究生资源"
+  },
+  "EDU-2-09": {
+    "name": "研究生资源·国际合作",
+    "subject": "postgraduate,graduate school,master,phd,doctoral,研究生,硕士,博士",
+    "aliases": "joint,overseas,exchange,联合,海外,交流,joint degree,dual degree,double degree,双学位",
+    "axis": "研究生资源"
+  },
+  "EDU-2-10": {
+    "name": "研究生资源·专业广度",
+    "subject": "postgraduate,graduate school,master,phd,doctoral,研究生,硕士,博士",
+    "aliases": "discipline,field,major,学科,专业",
+    "axis": "研究生资源"
+  },
+  "EDU-3-01": {
+    "name": "高级技能·高技能人才",
+    "subject": "skill,technical,training,professional,vocational,技能,技术,培训,职业",
+    "aliases": "high-skilled,highly skilled,advanced skill,高技能,高级技能",
+    "axis": "高级技能"
+  },
+  "EDU-3-02": {
+    "name": "高级技能·资格认证",
+    "subject": "skill,technical,training,professional,vocational,技能,技术,培训,职业",
+    "aliases": "certif,qualification,认证,资格,credential,occupational license,职业资格",
+    "axis": "高级技能"
+  },
+  "EDU-3-03": {
+    "name": "高级技能·实训基地",
+    "subject": "skill,technical,training,professional,vocational,技能,技术,培训,职业",
+    "aliases": "training base,practical training,实训,培训基地,practical training base,training facility,实训中心",
+    "axis": "高级技能"
+  },
+  "EDU-3-04": {
+    "name": "高级技能·产教融合",
+    "subject": "skill,technical,training,professional,vocational,技能,技术,培训,职业",
+    "aliases": "industry-education,school-enterprise,产教,校企,industry education,school enterprise,校企,产学研",
+    "axis": "高级技能",
+    "alternative_pattern": "industry.education integration|产教融合|校企联合培养"
+  },
+  "EDU-3-05": {
+    "name": "高级技能·制造技术",
+    "subject": "skill,technical,training,professional,vocational,技能,技术,培训,职业",
+    "aliases": "manufactur,automation,制造,自动化,industrial automation,smart manufacturing,智能制造",
+    "axis": "高级技能"
+  },
+  "EDU-3-06": {
+    "name": "高级技能·人工智能",
+    "subject": "skill,technical,training,professional,vocational,技能,技术,培训,职业",
+    "aliases": "artificial intelligence,machine learning,人工智能,机器学习,machine learning,机器学习",
+    "axis": "高级技能"
+  },
+  "EDU-3-07": {
+    "name": "高级技能·集成电路",
+    "subject": "skill,technical,training,professional,vocational,技能,技术,培训,职业",
+    "aliases": "semiconductor,integrated circuit,芯片,半导体,semiconductor,chip design,芯片",
+    "axis": "高级技能"
+  },
+  "EDU-3-08": {
+    "name": "高级技能·生物医药",
+    "subject": "skill,technical,training,professional,vocational,技能,技术,培训,职业",
+    "aliases": "biomed,biotech,生物医药,生物技术",
+    "axis": "高级技能"
+  },
+  "EDU-3-09": {
+    "name": "高级技能·继续教育",
+    "subject": "skill,technical,training,professional,vocational,技能,技术,培训,职业",
+    "aliases": "continuing,lifelong,继续教育,终身,upskilling,reskilling,再培训",
+    "axis": "高级技能"
+  },
+  "EDU-3-10": {
+    "name": "高级技能·技能竞赛",
+    "subject": "skill,technical,training,professional,vocational,技能,技术,培训,职业",
+    "aliases": "competition,contest,竞赛,大赛",
+    "axis": "高级技能"
+  },
+  "ENV-1-01": {
+    "name": "绿地·人均面积",
+    "subject": "park,green space,green area,greenery,greenway,公园,绿地,绿化,绿道",
+    "aliases": "per capita,per person,人均,per resident,per person,每人",
+    "axis": "绿地"
+  },
+  "ENV-1-02": {
+    "name": "绿地·服务半径",
+    "subject": "park,green space,green area,greenery,greenway,公园,绿地,绿化,绿道",
+    "aliases": "minute,walking distance,radius,分钟,步行,半径,within walking distance,walkable access,步行可达",
+    "axis": "绿地",
+    "alternative_pattern": "(?:parks?|green space).{0,50}(?:\\d+.{0,7}(?:radius|minute walk)|walking distance)|公园.{0,18}(?:半径|步行)"
+  },
+  "ENV-1-03": {
+    "name": "绿地·覆盖率",
+    "subject": "park,green space,green area,greenery,greenway,公园,绿地,绿化,绿道",
+    "aliases": "coverage,cover rate,覆盖率",
+    "axis": "绿地"
+  },
+  "ENV-1-04": {
+    "name": "绿地·口袋公园",
+    "subject": "park,green space,green area,greenery,greenway,公园,绿地,绿化,绿道",
+    "aliases": "pocket,口袋",
+    "axis": "绿地",
+    "alternative_pattern": "pocket parks?|口袋公园"
+  },
+  "ENV-1-05": {
+    "name": "绿地·滨水",
+    "subject": "park,green space,green area,greenery,greenway,公园,绿地,绿化,绿道",
+    "aliases": "waterfront,river,lake,滨水,滨江,湖,riverfront,lakeside,riverside,沿江,滨河",
+    "axis": "绿地"
+  },
+  "ENV-1-06": {
+    "name": "绿地·山林",
+    "subject": "park,green space,green area,greenery,greenway,公园,绿地,绿化,绿道",
+    "aliases": "mountain,forest,山地,森林,woodland,forest park,山体,林地",
+    "axis": "绿地",
+    "alternative_pattern": "forest parks?|森林公园"
+  },
+  "ENV-1-07": {
+    "name": "绿地·社区",
+    "subject": "park,green space,green area,greenery,greenway,公园,绿地,绿化,绿道",
+    "aliases": "community,neighbourhood,neighborhood,社区,neighbourhood,neighborhood,街心,家门口",
+    "axis": "绿地",
+    "alternative_pattern": "(?:community|neighbou?rhood)(?: and pocket)? parks?|社区公园"
+  },
+  "ENV-1-08": {
+    "name": "绿地·区域不均",
+    "subject": "park,green space,green area,greenery,greenway,公园,绿地,绿化,绿道",
+    "aliases": "uneven,disparit,inequal,不均,差异",
+    "axis": "绿地"
+  },
+  "ENV-1-09": {
+    "name": "绿地·连通性",
+    "subject": "park,green space,green area,greenery,greenway,公园,绿地,绿化,绿道",
+    "aliases": "network,connect,corridor,网络,连通,廊道",
+    "axis": "绿地"
+  },
+  "ENV-1-10": {
+    "name": "绿地·外围",
+    "subject": "park,green space,green area,greenery,greenway,公园,绿地,绿化,绿道",
+    "aliases": "suburb,peripher,郊区,外围",
+    "axis": "绿地"
+  },
+  "ENV-2-01": {
+    "name": "垃圾处理·分类",
+    "subject": "waste,garbage,refuse,recycling,垃圾,废弃物,回收",
+    "aliases": "sort,classification,separation,分类,segregation,separation,sorted,分拣",
+    "axis": "垃圾处理"
+  },
+  "ENV-2-02": {
+    "name": "垃圾处理·收运",
+    "subject": "waste,garbage,refuse,recycling,垃圾,废弃物,回收",
+    "aliases": "collect,transport,收集,清运",
+    "axis": "垃圾处理"
+  },
+  "ENV-2-03": {
+    "name": "垃圾处理·焚烧",
+    "subject": "waste,garbage,refuse,recycling,垃圾,废弃物,回收",
+    "aliases": "incinerat,waste-to-energy,焚烧,waste to energy,energy recovery plant,焚烧发电",
+    "axis": "垃圾处理",
+    "alternative_pattern": "waste.to.energy (?:plant|incinerat)|垃圾焚烧"
+  },
+  "ENV-2-04": {
+    "name": "垃圾处理·填埋",
+    "subject": "waste,garbage,refuse,recycling,垃圾,废弃物,回收",
+    "aliases": "landfill,填埋",
+    "axis": "垃圾处理"
+  },
+  "ENV-2-05": {
+    "name": "垃圾处理·资源利用",
+    "subject": "waste,garbage,refuse,recycling,垃圾,废弃物,回收",
+    "aliases": "recycl,resource recovery,资源化,回收利用",
+    "axis": "垃圾处理"
+  },
+  "ENV-2-06": {
+    "name": "垃圾处理·厨余",
+    "subject": "waste,garbage,refuse,recycling,垃圾,废弃物,回收",
+    "aliases": "food waste,kitchen,厨余,餐厨,kitchen scraps,organic kitchen waste,餐厨,湿垃圾",
+    "axis": "垃圾处理",
+    "alternative_pattern": "(?:kitchen|food) waste|厨余垃圾|餐厨垃圾"
+  },
+  "ENV-2-07": {
+    "name": "垃圾处理·有害垃圾",
+    "subject": "waste,garbage,refuse,recycling,垃圾,废弃物,回收",
+    "aliases": "hazardous,有害",
+    "axis": "垃圾处理"
+  },
+  "ENV-2-08": {
+    "name": "垃圾处理·无害化",
+    "subject": "waste,garbage,refuse,recycling,垃圾,废弃物,回收",
+    "aliases": "harmless,sanitary treatment,无害化",
+    "axis": "垃圾处理"
+  },
+  "ENV-2-09": {
+    "name": "垃圾处理·处置能力",
+    "subject": "waste,garbage,refuse,recycling,垃圾,废弃物,回收",
+    "aliases": "capacity,tonnes,tons,处理能力,吨,processing capacity,treatment capacity,处理能力",
+    "axis": "垃圾处理"
+  },
+  "ENV-2-10": {
+    "name": "垃圾处理·强制政策",
+    "subject": "waste,garbage,refuse,recycling,垃圾,废弃物,回收",
+    "aliases": "mandatory,regulation,compulsory,强制,条例,mandatory,compulsory,required by law,强制",
+    "axis": "垃圾处理"
+  },
+  "ENV-3-01": {
+    "name": "大气与噪声·细颗粒物",
+    "subject": "air quality,pollution,noise,pm2,particulate,空气,污染,噪声,噪音,颗粒物",
+    "aliases": "pm2,细颗粒,fine particles,fine particulate matter,细颗粒物",
+    "axis": "大气与噪声",
+    "alternative_pattern": "\\bpm\\s*2[.·]?5\\b|细颗粒物"
+  },
+  "ENV-3-02": {
+    "name": "大气与噪声·优良天数",
+    "subject": "air quality,pollution,noise,pm2,particulate,空气,污染,噪声,噪音,颗粒物",
+    "aliases": "good air,good days,excellent days,优良,excellent air,good or excellent,good and excellent,good excellent,达标天数",
+    "axis": "大气与噪声",
+    "alternative_pattern": "\\d+ days of (?:good|excellent).{0,25}air quality|(?:good|excellent).{0,23}air quality.{0,24}\\d+ days|空气质量优良天"
+  },
+  "ENV-3-03": {
+    "name": "大气与噪声·臭氧",
+    "subject": "air quality,pollution,noise,pm2,particulate,空气,污染,噪声,噪音,颗粒物",
+    "aliases": "ozone,o3,臭氧",
+    "axis": "大气与噪声"
+  },
+  "ENV-3-04": {
+    "name": "大气与噪声·采暖季",
+    "subject": "air quality,pollution,noise,pm2,particulate,空气,污染,噪声,噪音,颗粒物",
+    "aliases": "winter,heating,冬季,采暖,district heating,供热,供暖",
+    "axis": "大气与噪声"
+  },
+  "ENV-3-05": {
+    "name": "大气与噪声·扬尘",
+    "subject": "air quality,pollution,noise,pm2,particulate,空气,污染,噪声,噪音,颗粒物",
+    "aliases": "dust,sandstorm,扬尘,沙尘",
+    "axis": "大气与噪声"
+  },
+  "ENV-3-06": {
+    "name": "大气与噪声·工业来源",
+    "subject": "air quality,pollution,noise,pm2,particulate,空气,污染,噪声,噪音,颗粒物",
+    "aliases": "industry,industrial,工厂,工业",
+    "axis": "大气与噪声"
+  },
+  "ENV-3-07": {
+    "name": "大气与噪声·道路交通",
+    "subject": "air quality,pollution,noise,pm2,particulate,空气,污染,噪声,噪音,颗粒物",
+    "aliases": "traffic,transport,交通,vehicle emissions,vehicular emissions,road traffic,traffic noise,尾气,道路噪声",
+    "axis": "大气与噪声",
+    "alternative_pattern": "traffic noise|vehicular emissions|vehicle exhaust|道路交通噪声|汽车尾气"
+  },
+  "ENV-3-08": {
+    "name": "大气与噪声·施工",
+    "subject": "air quality,pollution,noise,pm2,particulate,空气,污染,噪声,噪音,颗粒物",
+    "aliases": "construction,施工",
+    "axis": "大气与噪声"
+  },
+  "ENV-3-09": {
+    "name": "大气与噪声·夜间管控",
+    "subject": "air quality,pollution,noise,pm2,particulate,空气,污染,噪声,噪音,颗粒物",
+    "aliases": "night,夜间",
+    "axis": "大气与噪声"
+  },
+  "ENV-3-10": {
+    "name": "大气与噪声·监测",
+    "subject": "air quality,pollution,noise,pm2,particulate,空气,污染,噪声,噪音,颗粒物",
+    "aliases": "monitor,station,监测",
+    "axis": "大气与噪声"
+  },
+  "ENV-3-11": {
+    "name": "大气与噪声·治理政策",
+    "subject": "air quality,pollution,noise,pm2,particulate,空气,污染,噪声,噪音,颗粒物",
+    "aliases": "control,regulation,policy,治理,管控,政策",
+    "axis": "大气与噪声"
+  },
+  "ENV-3-12": {
+    "name": "大气与噪声·数值噪声",
+    "subject": "air quality,pollution,noise,pm2,particulate,空气,污染,噪声,噪音,颗粒物",
+    "aliases": "decibel,db(a),分贝",
+    "axis": "大气与噪声"
+  },
+  "HEA-1-01": {
+    "name": "医疗容量·床位",
+    "subject": "hospital,healthcare,medical,clinic,医院,医疗,诊所",
+    "aliases": "bed,床位,病床",
+    "axis": "医疗容量"
+  },
+  "HEA-1-02": {
+    "name": "医疗容量·医护人员",
+    "subject": "hospital,healthcare,medical,clinic,医院,医疗,诊所",
+    "aliases": "doctor,nurse,physician,医生,护士,医师",
+    "axis": "医疗容量"
+  },
+  "HEA-1-03": {
+    "name": "医疗容量·三甲资源",
+    "subject": "hospital,healthcare,medical,clinic,医院,医疗,诊所",
+    "aliases": "tertiary,grade a,class a,三甲,三级",
+    "axis": "医疗容量"
+  },
+  "HEA-1-04": {
+    "name": "医疗容量·专科医院",
+    "subject": "hospital,healthcare,medical,clinic,医院,医疗,诊所",
+    "aliases": "specialist hospital,specialty hospital,专科医院",
+    "axis": "医疗容量"
+  },
+  "HEA-1-05": {
+    "name": "医疗容量·基层服务",
+    "subject": "hospital,healthcare,medical,clinic,医院,医疗,诊所",
+    "aliases": "community,primary care,社区,基层",
+    "axis": "医疗容量"
+  },
+  "HEA-1-06": {
+    "name": "医疗容量·外语服务",
+    "subject": "hospital,healthcare,medical,clinic,医院,医疗,诊所",
+    "aliases": "english,bilingual,multilingual,英文,英语,多语",
+    "axis": "医疗容量"
+  },
+  "HEA-1-07": {
+    "name": "医疗容量·国际门诊",
+    "subject": "hospital,healthcare,medical,clinic,医院,医疗,诊所",
+    "aliases": "international department,international clinic,国际部,国际门诊",
+    "axis": "医疗容量"
+  },
+  "HEA-1-08": {
+    "name": "医疗容量·私立供给",
+    "subject": "hospital,healthcare,medical,clinic,医院,医疗,诊所",
+    "aliases": "private,私立,民营",
+    "axis": "医疗容量"
+  },
+  "HEA-1-09": {
+    "name": "医疗容量·急诊",
+    "subject": "hospital,healthcare,medical,clinic,医院,医疗,诊所",
+    "aliases": "emergency,急诊,急救",
+    "axis": "医疗容量"
+  },
+  "HEA-1-10": {
+    "name": "医疗容量·候诊与拥挤",
+    "subject": "hospital,healthcare,medical,clinic,医院,医疗,诊所",
+    "aliases": "wait,crowd,queue,排队,拥挤",
+    "axis": "医疗容量"
+  },
+  "HEA-2-01": {
+    "name": "专科手术·心血管",
+    "subject": "surg,operation,procedure,transplant,手术,外科,移植",
+    "aliases": "cardiac,heart,cardiovascular,心脏,心血管",
+    "axis": "专科手术"
+  },
+  "HEA-2-02": {
+    "name": "专科手术·神经外科",
+    "subject": "surg,operation,procedure,transplant,手术,外科,移植",
+    "aliases": "neuro,brain,神经,脑",
+    "axis": "专科手术"
+  },
+  "HEA-2-03": {
+    "name": "专科手术·肿瘤",
+    "subject": "surg,operation,procedure,transplant,手术,外科,移植",
+    "aliases": "oncolog,cancer,tumor,tumour,肿瘤,癌",
+    "axis": "专科手术"
+  },
+  "HEA-2-04": {
+    "name": "专科手术·骨科",
+    "subject": "surg,operation,procedure,transplant,手术,外科,移植",
+    "aliases": "orthop,spine,骨科,脊柱",
+    "axis": "专科手术"
+  },
+  "HEA-2-05": {
+    "name": "专科手术·器官移植",
+    "subject": "surg,operation,procedure,transplant,手术,外科,移植",
+    "aliases": "organ,kidney,liver,器官,肾,肝",
+    "axis": "专科手术"
+  },
+  "HEA-2-06": {
+    "name": "专科手术·机器人",
+    "subject": "surg,operation,procedure,transplant,手术,外科,移植",
+    "aliases": "robot,机器人",
+    "axis": "专科手术"
+  },
+  "HEA-2-07": {
+    "name": "专科手术·微创",
+    "subject": "surg,operation,procedure,transplant,手术,外科,移植",
+    "aliases": "minimally invasive,laparoscop,微创,腹腔镜",
+    "axis": "专科手术"
+  },
+  "HEA-2-08": {
+    "name": "专科手术·儿科",
+    "subject": "surg,operation,procedure,transplant,手术,外科,移植",
+    "aliases": "pediatric,paediatric,儿科,儿童",
+    "axis": "专科手术"
+  },
+  "HEA-2-09": {
+    "name": "专科手术·复杂手术",
+    "subject": "surg,operation,procedure,transplant,手术,外科,移植",
+    "aliases": "complex,high-risk,grade iv,复杂,四级,高难度",
+    "axis": "专科手术"
+  },
+  "HEA-2-10": {
+    "name": "专科手术·转诊",
+    "subject": "surg,operation,procedure,transplant,手术,外科,移植",
+    "aliases": "referral,transfer,转诊",
+    "axis": "专科手术"
+  },
+  "HEA-3-01": {
+    "name": "空间可及性·中心集中",
+    "subject": "hospital,clinic,healthcare,medical cent,医院,诊所,医疗",
+    "aliases": "central district,downtown,urban core,中心城区,市中心",
+    "axis": "空间可及性"
+  },
+  "HEA-3-02": {
+    "name": "空间可及性·外围资源",
+    "subject": "hospital,clinic,healthcare,medical cent,医院,诊所,医疗",
+    "aliases": "suburb,peripher,outlying,郊区,外围",
+    "axis": "空间可及性"
+  },
+  "HEA-3-03": {
+    "name": "空间可及性·城乡差异",
+    "subject": "hospital,clinic,healthcare,medical cent,医院,诊所,医疗",
+    "aliases": "rural,county,乡村,农村,县域",
+    "axis": "空间可及性"
+  },
+  "HEA-3-04": {
+    "name": "空间可及性·分院网络",
+    "subject": "hospital,clinic,healthcare,medical cent,医院,诊所,医疗",
+    "aliases": "branch,campus,分院,院区",
+    "axis": "空间可及性"
+  },
+  "HEA-3-05": {
+    "name": "空间可及性·轨道连接",
+    "subject": "hospital,clinic,healthcare,medical cent,医院,诊所,医疗",
+    "aliases": "metro,subway,地铁",
+    "axis": "空间可及性"
+  },
+  "HEA-3-06": {
+    "name": "空间可及性·时间半径",
+    "subject": "hospital,clinic,healthcare,medical cent,医院,诊所,医疗",
+    "aliases": "minute,walking distance,分钟,步行",
+    "axis": "空间可及性"
+  },
+  "HEA-3-07": {
+    "name": "空间可及性·跨区就医",
+    "subject": "hospital,clinic,healthcare,medical cent,医院,诊所,医疗",
+    "aliases": "cross-district,across districts,跨区",
+    "axis": "空间可及性"
+  },
+  "HEA-3-08": {
+    "name": "空间可及性·区域不均",
+    "subject": "hospital,clinic,healthcare,medical cent,医院,诊所,医疗",
+    "aliases": "uneven,disparit,imbalance,不均,差距",
+    "axis": "空间可及性"
+  },
+  "HEA-3-09": {
+    "name": "空间可及性·线上预约",
+    "subject": "hospital,clinic,healthcare,medical cent,医院,诊所,医疗",
+    "aliases": "booking,appointment,online,预约,线上",
+    "axis": "空间可及性"
+  },
+  "INT-1-01": {
+    "name": "国际交通·直航",
+    "subject": "international,overseas,cross-border,国际,跨境,境外",
+    "aliases": "direct flight,nonstop,non-stop,直飞,直航",
+    "axis": "国际交通"
+  },
+  "INT-1-02": {
+    "name": "国际交通·航线网络",
+    "subject": "international,overseas,cross-border,国际,跨境,境外",
+    "aliases": "air route,flight route,air connection,航线",
+    "axis": "国际交通"
+  },
+  "INT-1-03": {
+    "name": "国际交通·航空枢纽",
+    "subject": "international,overseas,cross-border,国际,跨境,境外",
+    "aliases": "airport,aviation hub,机场,航空枢纽",
+    "axis": "国际交通"
+  },
+  "INT-1-04": {
+    "name": "国际交通·中转",
+    "subject": "international,overseas,cross-border,国际,跨境,境外",
+    "aliases": "transfer,transit,中转",
+    "axis": "国际交通"
+  },
+  "INT-1-05": {
+    "name": "国际交通·铁路",
+    "subject": "international,overseas,cross-border,国际,跨境,境外",
+    "aliases": "rail,train,铁路,班列",
+    "axis": "国际交通"
+  },
+  "INT-1-06": {
+    "name": "国际交通·港口",
+    "subject": "international,overseas,cross-border,国际,跨境,境外",
+    "aliases": "port,shipping,maritime,港口,海运",
+    "axis": "国际交通"
+  },
+  "INT-1-07": {
+    "name": "国际交通·邮轮",
+    "subject": "international,overseas,cross-border,国际,跨境,境外",
+    "aliases": "cruise,邮轮",
+    "axis": "国际交通"
+  },
+  "INT-1-08": {
+    "name": "国际交通·客运量",
+    "subject": "international,overseas,cross-border,国际,跨境,境外",
+    "aliases": "passenger,throughput,客运,吞吐",
+    "axis": "国际交通"
+  },
+  "INT-1-09": {
+    "name": "国际交通·目的地数",
+    "subject": "international,overseas,cross-border,国际,跨境,境外",
+    "aliases": "destination,countries,通航,目的地",
+    "axis": "国际交通"
+  },
+  "INT-1-10": {
+    "name": "国际交通·货运",
+    "subject": "international,overseas,cross-border,国际,跨境,境外",
+    "aliases": "cargo,freight,货运",
+    "axis": "国际交通"
+  },
+  "INT-2-01": {
+    "name": "国际知名度·城市排名",
+    "subject": "global,international,world,overseas,foreign,全球,国际,世界,海外",
+    "aliases": "ranking,index,ga wc,gawc,排名,指数",
+    "axis": "国际知名度"
+  },
+  "INT-2-02": {
+    "name": "国际知名度·知名度",
+    "subject": "global,international,world,overseas,foreign,全球,国际,世界,海外",
+    "aliases": "recognition,visibility,reputation,recognised,recognized,知名度,声誉",
+    "axis": "国际知名度"
+  },
+  "INT-2-03": {
+    "name": "国际知名度·文化遗产",
+    "subject": "global,international,world,overseas,foreign,全球,国际,世界,海外",
+    "aliases": "heritage,unesco,遗产",
+    "axis": "国际知名度"
+  },
+  "INT-2-04": {
+    "name": "国际知名度·跨国企业",
+    "subject": "global,international,world,overseas,foreign,全球,国际,世界,海外",
+    "aliases": "multinational,fortune 500,跨国,五百强",
+    "axis": "国际知名度"
+  },
+  "INT-2-07": {
+    "name": "国际知名度·媒体传播",
+    "subject": "global,international,world,overseas,foreign,全球,国际,世界,海外",
+    "aliases": "media,coverage,媒体",
+    "axis": "国际知名度"
+  },
+  "INT-2-08": {
+    "name": "国际知名度·教育声誉",
+    "subject": "global,international,world,overseas,foreign,全球,国际,世界,海外",
+    "aliases": "university,universities,academic,大学,高校,学术",
+    "axis": "国际知名度"
+  },
+  "INT-2-09": {
+    "name": "国际知名度·旅游品牌",
+    "subject": "global,international,world,overseas,foreign,全球,国际,世界,海外",
+    "aliases": "tourism,destination,旅游,目的地",
+    "axis": "国际知名度"
+  },
+  "INT-2-10": {
+    "name": "国际知名度·科技创新",
+    "subject": "global,international,world,overseas,foreign,全球,国际,世界,海外",
+    "aliases": "innovation,technology,创新,科技",
+    "axis": "国际知名度"
+  },
+  "INT-3-01": {
+    "name": "国际活动·会展",
+    "subject": "international,global,multinational,world,国际,全球,世界",
+    "aliases": "exhibition,expo,展览,博览",
+    "axis": "国际活动"
+  },
+  "INT-3-02": {
+    "name": "国际活动·经贸活动",
+    "subject": "international,global,multinational,world,国际,全球,世界",
+    "aliases": "trade fair,import fair,贸易展,交易会",
+    "axis": "国际活动"
+  },
+  "INT-3-03": {
+    "name": "国际活动·会议",
+    "subject": "international,global,multinational,world,国际,全球,世界",
+    "aliases": "conference,congress,convention,会议,大会",
+    "axis": "国际活动"
+  },
+  "INT-3-04": {
+    "name": "国际活动·论坛",
+    "subject": "international,global,multinational,world,国际,全球,世界",
+    "aliases": "forum,论坛",
+    "axis": "国际活动"
+  },
+  "INT-3-05": {
+    "name": "国际活动·峰会",
+    "subject": "international,global,multinational,world,国际,全球,世界",
+    "aliases": "summit,峰会",
+    "axis": "国际活动"
+  },
+  "INT-3-06": {
+    "name": "国际活动·体育赛事",
+    "subject": "international,global,multinational,world,国际,全球,世界",
+    "aliases": "championship,sport,marathon,体育,赛事,马拉松",
+    "axis": "国际活动"
+  },
+  "INT-3-07": {
+    "name": "国际活动·艺术节",
+    "subject": "international,global,multinational,world,国际,全球,世界",
+    "aliases": "festival,艺术节,电影节",
+    "axis": "国际活动"
+  },
+  "INT-3-08": {
+    "name": "国际活动·定期举行",
+    "subject": "international,global,multinational,world,国际,全球,世界",
+    "aliases": "annual,annually,每年,年度",
+    "axis": "国际活动"
+  },
+  "INT-3-09": {
+    "name": "国际活动·参会范围",
+    "subject": "international,global,multinational,world,国际,全球,世界",
+    "aliases": "delegat,participant,参会,代表团",
+    "axis": "国际活动"
+  },
+  "INT-3-10": {
+    "name": "国际活动·举办规模",
+    "subject": "international,global,multinational,world,国际,全球,世界",
+    "aliases": "attendee,exhibitor,参展,参会人数",
+    "axis": "国际活动"
+  },
+  "SAFE-1-01": {
+    "name": "骑行路线·物理隔离",
+    "subject": "cyclist,cycling,bicycle,bike,骑行,自行车,单车",
+    "aliases": "segregat,protected lane,physical separat,barrier,隔离,护栏",
+    "axis": "骑行路线"
+  },
+  "SAFE-1-02": {
+    "name": "骑行路线·专用车道",
+    "subject": "cyclist,cycling,bicycle,bike,骑行,自行车,单车",
+    "aliases": "bike lane,cycle lane,dedicated,自行车道,专用道",
+    "axis": "骑行路线"
+  },
+  "SAFE-1-03": {
+    "name": "骑行路线·路网连贯",
+    "subject": "cyclist,cycling,bicycle,bike,骑行,自行车,单车",
+    "aliases": "connectiv,discontinu,continuity,fragment,gaps,断头,连续,连通",
+    "axis": "骑行路线"
+  },
+  "SAFE-1-04": {
+    "name": "骑行路线·机动车混行",
+    "subject": "cyclist,cycling,bicycle,bike,骑行,自行车,单车",
+    "aliases": "mixed traffic,motor vehicle,car traffic,混行,机动车",
+    "axis": "骑行路线"
+  },
+  "SAFE-1-05": {
+    "name": "骑行路线·电动车冲突",
+    "subject": "cyclist,cycling,bicycle,bike,骑行,自行车,单车",
+    "aliases": "e-bike,electric bike,scooter,电动",
+    "axis": "骑行路线"
+  },
+  "SAFE-1-06": {
+    "name": "骑行路线·违停占道",
+    "subject": "cyclist,cycling,bicycle,bike,骑行,自行车,单车",
+    "aliases": "parking,parked,encroach,违停,占道",
+    "axis": "骑行路线"
+  },
+  "SAFE-1-07": {
+    "name": "骑行路线·交叉口冲突",
+    "subject": "cyclist,cycling,bicycle,bike,骑行,自行车,单车",
+    "aliases": "intersection,junction,crossing,路口,交叉",
+    "axis": "骑行路线"
+  },
+  "SAFE-1-08": {
+    "name": "骑行路线·伤亡事故",
+    "subject": "cyclist,cycling,bicycle,bike,骑行,自行车,单车",
+    "aliases": "accident,crash,injur,fatal,事故,伤亡",
+    "axis": "骑行路线"
+  },
+  "SAFE-1-09": {
+    "name": "骑行路线·冰雪风险",
+    "subject": "cyclist,cycling,bicycle,bike,骑行,自行车,单车",
+    "aliases": "snow,ice,icy,freezing,冰雪,积雪,结冰",
+    "axis": "骑行路线"
+  },
+  "SAFE-1-10": {
+    "name": "骑行路线·坡度制约",
+    "subject": "cyclist,cycling,bicycle,bike,骑行,自行车,单车",
+    "aliases": "hill,steep,slope,gradient,坡,山地",
+    "axis": "骑行路线"
+  },
+  "SAFE-1-11": {
+    "name": "骑行路线·夜间照明",
+    "subject": "cyclist,cycling,bicycle,bike,骑行,自行车,单车",
+    "aliases": "lighting,illumina,照明,路灯",
+    "axis": "骑行路线"
+  },
+  "SAFE-1-12": {
+    "name": "骑行路线·头盔管理",
+    "subject": "cyclist,cycling,bicycle,bike,骑行,自行车,单车",
+    "aliases": "helmet,头盔",
+    "axis": "骑行路线"
+  },
+  "SAFE-1-13": {
+    "name": "骑行路线·绿道设施",
+    "subject": "cyclist,cycling,bicycle,bike,骑行,自行车,单车",
+    "aliases": "greenway,green way,绿道",
+    "axis": "骑行路线"
+  },
+  "SAFE-1-14": {
+    "name": "骑行路线·设施维护",
+    "subject": "cyclist,cycling,bicycle,bike,骑行,自行车,单车",
+    "aliases": "maintenance,pavement,pothole,维护,路面",
+    "axis": "骑行路线"
+  },
+  "SAFE-2-01": {
+    "name": "夜间公共交通·末班地铁",
+    "subject": "night,midnight,after dark,late evening,last train,last bus,overnight,夜间,深夜,末班,夜晚,凌晨,晚上",
+    "aliases": "metro,subway,last train,地铁",
+    "axis": "夜间公共交通"
+  },
+  "SAFE-2-02": {
+    "name": "夜间公共交通·夜班公交",
+    "subject": "night,midnight,after dark,late evening,last train,last bus,overnight,夜间,深夜,末班,夜晚,凌晨,晚上",
+    "aliases": "night bus,overnight bus,bus route,夜班公交,夜班车,夜间公交",
+    "axis": "夜间公共交通"
+  },
+  "SAFE-2-03": {
+    "name": "夜间公共交通·换乘衔接",
+    "subject": "night,midnight,after dark,late evening,last train,last bus,overnight,夜间,深夜,末班,夜晚,凌晨,晚上",
+    "aliases": "transfer,connection,interchange,换乘,接驳",
+    "axis": "夜间公共交通"
+  },
+  "SAFE-2-04": {
+    "name": "夜间公共交通·末公里",
+    "subject": "night,midnight,after dark,late evening,last train,last bus,overnight,夜间,深夜,末班,夜晚,凌晨,晚上",
+    "aliases": "last mile,last-mile,最后一公里",
+    "axis": "夜间公共交通"
+  },
+  "SAFE-2-05": {
+    "name": "夜间公共交通·候车间隔",
+    "subject": "night,midnight,after dark,late evening,last train,last bus,overnight,夜间,深夜,末班,夜晚,凌晨,晚上",
+    "aliases": "headway,interval,frequency,waiting,班次,间隔",
+    "axis": "夜间公共交通"
+  },
+  "SAFE-2-06": {
+    "name": "夜间公共交通·出租车替代",
+    "subject": "night,midnight,after dark,late evening,last train,last bus,overnight,夜间,深夜,末班,夜晚,凌晨,晚上",
+    "aliases": "taxi,ride-hailing,didi,出租车,网约车",
+    "axis": "夜间公共交通"
+  },
+  "SAFE-2-07": {
+    "name": "夜间公共交通·非法揽客",
+    "subject": "night,midnight,after dark,late evening,last train,last bus,overnight,夜间,深夜,末班,夜晚,凌晨,晚上",
+    "aliases": "unlicensed,tout,illegal taxi,黑车,揽客",
+    "axis": "夜间公共交通"
+  },
+  "SAFE-2-08": {
+    "name": "夜间公共交通·骚扰风险",
+    "subject": "night,midnight,after dark,late evening,last train,last bus,overnight,夜间,深夜,末班,夜晚,凌晨,晚上",
+    "aliases": "harass,骚扰",
+    "axis": "夜间公共交通"
+  },
+  "SAFE-2-09": {
+    "name": "夜间公共交通·财物风险",
+    "subject": "night,midnight,after dark,late evening,last train,last bus,overnight,夜间,深夜,末班,夜晚,凌晨,晚上",
+    "aliases": "theft,pickpocket,盗窃,扒窃",
+    "axis": "夜间公共交通"
+  },
+  "SAFE-2-10": {
+    "name": "夜间公共交通·站内安检",
+    "subject": "night,midnight,after dark,late evening,last train,last bus,overnight,夜间,深夜,末班,夜晚,凌晨,晚上",
+    "aliases": "screening,security check,安检",
+    "axis": "夜间公共交通"
+  },
+  "SAFE-2-11": {
+    "name": "夜间公共交通·站点照明",
+    "subject": "night,midnight,after dark,late evening,last train,last bus,overnight,夜间,深夜,末班,夜晚,凌晨,晚上",
+    "aliases": "lighting,well-lit,照明",
+    "axis": "夜间公共交通"
+  },
+  "SAFE-2-12": {
+    "name": "夜间公共交通·值守人员",
+    "subject": "night,midnight,after dark,late evening,last train,last bus,overnight,夜间,深夜,末班,夜晚,凌晨,晚上",
+    "aliases": "staff,guard,值守,安保人员",
+    "axis": "夜间公共交通"
+  },
+  "SAFE-2-13": {
+    "name": "夜间公共交通·轨道延时",
+    "subject": "night,midnight,after dark,late evening,last train,last bus,overnight,夜间,深夜,末班,夜晚,凌晨,晚上",
+    "aliases": "extend,extension,延时,延长运营",
+    "axis": "夜间公共交通"
+  },
+  "SAFE-3-01": {
+    "name": "公共安全服务·巡逻",
+    "subject": "police,policing,public safety,emergency,security,警,应急,治安,安防",
+    "aliases": "patrol,巡逻,巡防",
+    "axis": "公共安全服务"
+  },
+  "SAFE-3-02": {
+    "name": "公共安全服务·街面警务",
+    "subject": "police,policing,public safety,emergency,security,警,应急,治安,安防",
+    "aliases": "police station,police post,police booth,kiosk,警务站,派出所,警亭",
+    "axis": "公共安全服务"
+  },
+  "SAFE-3-03": {
+    "name": "公共安全服务·视频监控",
+    "subject": "police,policing,public safety,emergency,security,警,应急,治安,安防",
+    "aliases": "cctv,camera,surveillance,摄像,监控",
+    "axis": "公共安全服务"
+  },
+  "SAFE-3-04": {
+    "name": "公共安全服务·报警装置",
+    "subject": "police,policing,public safety,emergency,security,警,应急,治安,安防",
+    "aliases": "alarm,sos,panic button,报警柱,一键报警",
+    "axis": "公共安全服务"
+  },
+  "SAFE-3-05": {
+    "name": "公共安全服务·接警电话",
+    "subject": "police,policing,public safety,emergency,security,警,应急,治安,安防",
+    "aliases": "110,police hotline,报警电话",
+    "axis": "公共安全服务"
+  },
+  "SAFE-3-06": {
+    "name": "公共安全服务·消防联动",
+    "subject": "police,policing,public safety,emergency,security,警,应急,治安,安防",
+    "aliases": "119,fire service,消防",
+    "axis": "公共安全服务"
+  },
+  "SAFE-3-07": {
+    "name": "公共安全服务·医疗联动",
+    "subject": "police,policing,public safety,emergency,security,警,应急,治安,安防",
+    "aliases": "120,ambulance,急救",
+    "axis": "公共安全服务"
+  },
+  "SAFE-3-08": {
+    "name": "公共安全服务·外语响应",
+    "subject": "police,policing,public safety,emergency,security,警,应急,治安,安防",
+    "aliases": "english,foreign language,bilingual,multilingual,英文,英语,多语,外语",
+    "axis": "公共安全服务"
+  },
+  "SAFE-3-09": {
+    "name": "公共安全服务·响应时效",
+    "subject": "police,policing,public safety,emergency,security,警,应急,治安,安防",
+    "aliases": "response time,minutes,rapid response,分钟,响应时间",
+    "axis": "公共安全服务"
+  },
+  "SAFE-3-10": {
+    "name": "公共安全服务·社区警务",
+    "subject": "police,policing,public safety,emergency,security,警,应急,治安,安防",
+    "aliases": "community,neighbourhood,neighborhood,社区",
+    "axis": "公共安全服务"
+  },
+  "SAFE-3-11": {
+    "name": "公共安全服务·重点场所",
+    "subject": "police,policing,public safety,emergency,security,警,应急,治安,安防",
+    "aliases": "station,airport,tourist,transport hub,车站,机场,景区",
+    "axis": "公共安全服务"
+  },
+  "SAFE-3-12": {
+    "name": "公共安全服务·可见标识",
+    "subject": "police,policing,public safety,emergency,security,警,应急,治安,安防",
+    "aliases": "signage,signpost,visible presence,标识,可见",
+    "axis": "公共安全服务"
+  },
+  "SOC-1-01": {
+    "name": "青年就业·失业指标",
+    "subject": "youth,young people,young adult,graduate,16-24,16–24,青年,年轻人,毕业生",
+    "aliases": "unemployment,jobless,失业",
+    "axis": "青年就业"
+  },
+  "SOC-1-02": {
+    "name": "青年就业·调查口径",
+    "subject": "youth,young people,young adult,graduate,16-24,16–24,青年,年轻人,毕业生",
+    "aliases": "survey,statistic,调查,统计",
+    "axis": "青年就业"
+  },
+  "SOC-1-03": {
+    "name": "青年就业·缺少本地数据",
+    "subject": "youth,young people,young adult,graduate,16-24,16–24,青年,年轻人,毕业生",
+    "aliases": "not available,not published,not disclosed,no city,no official,unavailable,未公布,未公开,缺乏",
+    "axis": "青年就业"
+  },
+  "SOC-1-04": {
+    "name": "青年就业·全国参照",
+    "subject": "youth,young people,young adult,graduate,16-24,16–24,青年,年轻人,毕业生",
+    "aliases": "national,nationwide,全国",
+    "axis": "青年就业"
+  },
+  "SOC-1-05": {
+    "name": "青年就业·在校生口径",
+    "subject": "youth,young people,young adult,graduate,16-24,16–24,青年,年轻人,毕业生",
+    "aliases": "student,enrolled,在校",
+    "axis": "青年就业"
+  },
+  "SOC-1-06": {
+    "name": "青年就业·就业压力",
+    "subject": "youth,young people,young adult,graduate,16-24,16–24,青年,年轻人,毕业生",
+    "aliases": "pressure,competition,difficult,压力,竞争,困难",
+    "axis": "青年就业"
+  },
+  "SOC-1-07": {
+    "name": "青年就业·就业服务",
+    "subject": "youth,young people,young adult,graduate,16-24,16–24,青年,年轻人,毕业生",
+    "aliases": "job fair,recruitment,placement,招聘,就业服务",
+    "axis": "青年就业"
+  },
+  "SOC-1-08": {
+    "name": "青年就业·实习见习",
+    "subject": "youth,young people,young adult,graduate,16-24,16–24,青年,年轻人,毕业生",
+    "aliases": "internship,trainee,apprentice,实习,见习",
+    "axis": "青年就业"
+  },
+  "SOC-1-09": {
+    "name": "青年就业·职业培训",
+    "subject": "youth,young people,young adult,graduate,16-24,16–24,青年,年轻人,毕业生",
+    "aliases": "training,skill,培训,技能",
+    "axis": "青年就业"
+  },
+  "SOC-1-10": {
+    "name": "青年就业·就业补贴",
+    "subject": "youth,young people,young adult,graduate,16-24,16–24,青年,年轻人,毕业生",
+    "aliases": "subsid,allowance,补贴",
+    "axis": "青年就业"
+  },
+  "SOC-1-11": {
+    "name": "青年就业·创业扶持",
+    "subject": "youth,young people,young adult,graduate,16-24,16–24,青年,年轻人,毕业生",
+    "aliases": "startup,start-up,entrepreneur,创业",
+    "axis": "青年就业"
+  },
+  "SOC-2-01": {
+    "name": "性别机会·就业参与",
+    "subject": "women,woman,female,gender,maternity,女性,妇女,性别,生育",
+    "aliases": "participation,workforce,employment,就业,参与率",
+    "axis": "性别机会"
+  },
+  "SOC-2-02": {
+    "name": "性别机会·工资差距",
+    "subject": "women,woman,female,gender,maternity,女性,妇女,性别,生育",
+    "aliases": "wage,pay gap,salary,income,薪酬,工资,收入",
+    "axis": "性别机会"
+  },
+  "SOC-2-03": {
+    "name": "性别机会·管理岗位",
+    "subject": "women,woman,female,gender,maternity,女性,妇女,性别,生育",
+    "aliases": "leadership,manager,management,executive,领导,管理层,高管",
+    "axis": "性别机会"
+  },
+  "SOC-2-04": {
+    "name": "性别机会·招聘歧视",
+    "subject": "women,woman,female,gender,maternity,女性,妇女,性别,生育",
+    "aliases": "discriminat,bias,hiring,招聘,歧视,偏见",
+    "axis": "性别机会"
+  },
+  "SOC-2-05": {
+    "name": "性别机会·权益保护",
+    "subject": "women,woman,female,gender,maternity,女性,妇女,性别,生育",
+    "aliases": "protection,rights,legal aid,权益,保护,法律援助",
+    "axis": "性别机会"
+  },
+  "SOC-2-06": {
+    "name": "性别机会·休假制度",
+    "subject": "women,woman,female,gender,maternity,女性,妇女,性别,生育",
+    "aliases": "leave,产假,育儿假",
+    "axis": "性别机会"
+  },
+  "SOC-2-07": {
+    "name": "性别机会·托育负担",
+    "subject": "women,woman,female,gender,maternity,女性,妇女,性别,生育",
+    "aliases": "childcare,child care,care burden,托育,照护",
+    "axis": "性别机会"
+  },
+  "SOC-2-08": {
+    "name": "性别机会·职业发展",
+    "subject": "women,woman,female,gender,maternity,女性,妇女,性别,生育",
+    "aliases": "promotion,career,晋升,职业发展",
+    "axis": "性别机会"
+  },
+  "SOC-2-09": {
+    "name": "性别机会·创业支持",
+    "subject": "women,woman,female,gender,maternity,女性,妇女,性别,生育",
+    "aliases": "entrepreneur,business owner,创业",
+    "axis": "性别机会"
+  },
+  "SOC-2-11": {
+    "name": "性别机会·灵活就业",
+    "subject": "women,woman,female,gender,maternity,女性,妇女,性别,生育",
+    "aliases": "flexible,part-time,灵活,兼职",
+    "axis": "性别机会"
+  },
+  "SOC-3-01": {
+    "name": "社会设施与福利·托育名额",
+    "subject": "childcare,child care,nursery,children,elder,older,senior,aging,ageing,disab,low-income,social assistance,托育,儿童,养老,老年,残疾,残障,低保,低收入,救助",
+    "aliases": "childcare place,nursery place,childcare slot,托位,托育名额",
+    "axis": "社会设施与福利"
+  },
+  "SOC-3-02": {
+    "name": "社会设施与福利·幼儿园服务",
+    "subject": "childcare,child care,nursery,children,elder,older,senior,aging,ageing,disab,low-income,social assistance,托育,儿童,养老,老年,残疾,残障,低保,低收入,救助",
+    "aliases": "kindergarten,preschool,幼儿园,学前",
+    "axis": "社会设施与福利"
+  },
+  "SOC-3-03": {
+    "name": "社会设施与福利·社区设施",
+    "subject": "childcare,child care,nursery,children,elder,older,senior,aging,ageing,disab,low-income,social assistance,托育,儿童,养老,老年,残疾,残障,低保,低收入,救助",
+    "aliases": "community,neighbourhood,neighborhood,社区",
+    "axis": "社会设施与福利"
+  },
+  "SOC-3-04": {
+    "name": "社会设施与福利·机构床位",
+    "subject": "childcare,child care,nursery,children,elder,older,senior,aging,ageing,disab,low-income,social assistance,托育,儿童,养老,老年,残疾,残障,低保,低收入,救助",
+    "aliases": "bed,nursing home,residential care,床位,养老院",
+    "axis": "社会设施与福利"
+  },
+  "SOC-3-05": {
+    "name": "社会设施与福利·居家服务",
+    "subject": "childcare,child care,nursery,children,elder,older,senior,aging,ageing,disab,low-income,social assistance,托育,儿童,养老,老年,残疾,残障,低保,低收入,救助",
+    "aliases": "home-based,home care,in-home,居家,上门",
+    "axis": "社会设施与福利"
+  },
+  "SOC-3-06": {
+    "name": "社会设施与福利·康复服务",
+    "subject": "childcare,child care,nursery,children,elder,older,senior,aging,ageing,disab,low-income,social assistance,托育,儿童,养老,老年,残疾,残障,低保,低收入,救助",
+    "aliases": "rehabilitat,康复",
+    "axis": "社会设施与福利"
+  },
+  "SOC-3-07": {
+    "name": "社会设施与福利·无障碍设施",
+    "subject": "childcare,child care,nursery,children,elder,older,senior,aging,ageing,disab,low-income,social assistance,托育,儿童,养老,老年,残疾,残障,低保,低收入,救助",
+    "aliases": "barrier-free,wheelchair,accessible facilit,无障碍,轮椅",
+    "axis": "社会设施与福利"
+  },
+  "SOC-3-08": {
+    "name": "社会设施与福利·经济补助",
+    "subject": "childcare,child care,nursery,children,elder,older,senior,aging,ageing,disab,low-income,social assistance,托育,儿童,养老,老年,残疾,残障,低保,低收入,救助",
+    "aliases": "subsid,allowance,cash benefit,补贴,津贴,补助",
+    "axis": "社会设施与福利"
+  },
+  "SOC-3-09": {
+    "name": "社会设施与福利·最低生活保障",
+    "subject": "childcare,child care,nursery,children,elder,older,senior,aging,ageing,disab,low-income,social assistance,托育,儿童,养老,老年,残疾,残障,低保,低收入,救助",
+    "aliases": "dibao,minimum living,minimum livelihood,最低生活",
+    "axis": "社会设施与福利"
+  },
+  "SOC-3-10": {
+    "name": "社会设施与福利·医疗保障",
+    "subject": "childcare,child care,nursery,children,elder,older,senior,aging,ageing,disab,low-income,social assistance,托育,儿童,养老,老年,残疾,残障,低保,低收入,救助",
+    "aliases": "insurance,medical aid,医保,保险,医疗救助",
+    "axis": "社会设施与福利"
+  },
+  "SOC-3-11": {
+    "name": "社会设施与福利·户籍限制",
+    "subject": "childcare,child care,nursery,children,elder,older,senior,aging,ageing,disab,low-income,social assistance,托育,儿童,养老,老年,残疾,残障,低保,低收入,救助",
+    "aliases": "hukou,household registration,户籍,户口",
+    "axis": "社会设施与福利"
+  },
+  "SOC-3-12": {
+    "name": "社会设施与福利·外籍资格",
+    "subject": "childcare,child care,nursery,children,elder,older,senior,aging,ageing,disab,low-income,social assistance,托育,儿童,养老,老年,残疾,残障,低保,低收入,救助",
+    "aliases": "foreign,expatriate,non-chinese,外籍,外国人",
+    "axis": "社会设施与福利"
+  },
+  "SOC-3-13": {
+    "name": "社会设施与福利·费用负担",
+    "subject": "childcare,child care,nursery,children,elder,older,senior,aging,ageing,disab,low-income,social assistance,托育,儿童,养老,老年,残疾,残障,低保,低收入,救助",
+    "aliases": "fee,affordab,cost,收费,费用,负担",
+    "axis": "社会设施与福利"
+  },
+  "SOC-3-14": {
+    "name": "社会设施与福利·区域覆盖",
+    "subject": "childcare,child care,nursery,children,elder,older,senior,aging,ageing,disab,low-income,social assistance,托育,儿童,养老,老年,残疾,残障,低保,低收入,救助",
+    "aliases": "coverage,district,suburb,覆盖,区县,郊区",
+    "axis": "社会设施与福利"
+  },
+  "TOUR-1-01": {
+    "name": "吸引物·等级景区",
+    "subject": "attraction,touris,visitor,scenic,destination,landmark,旅游,游客,景区,景点",
+    "aliases": "5a,4a,a-rated,a级",
+    "axis": "吸引物"
+  },
+  "TOUR-1-02": {
+    "name": "吸引物·世界遗产",
+    "subject": "attraction,touris,visitor,scenic,destination,landmark,旅游,游客,景区,景点",
+    "aliases": "unesco,world heritage,世界遗产",
+    "axis": "吸引物"
+  },
+  "TOUR-1-03": {
+    "name": "吸引物·历史人文",
+    "subject": "attraction,touris,visitor,scenic,destination,landmark,旅游,游客,景区,景点",
+    "aliases": "historic,heritage,ancient,历史,古迹",
+    "axis": "吸引物"
+  },
+  "TOUR-1-04": {
+    "name": "吸引物·自然山水",
+    "subject": "attraction,touris,visitor,scenic,destination,landmark,旅游,游客,景区,景点",
+    "aliases": "mountain,lake,nature,forest,山地,湖泊,自然,森林",
+    "axis": "吸引物"
+  },
+  "TOUR-1-05": {
+    "name": "吸引物·滨海景观",
+    "subject": "attraction,touris,visitor,scenic,destination,landmark,旅游,游客,景区,景点",
+    "aliases": "beach,coast,seaside,滨海,海滩",
+    "axis": "吸引物"
+  },
+  "TOUR-1-06": {
+    "name": "吸引物·博物馆",
+    "subject": "attraction,touris,visitor,scenic,destination,landmark,旅游,游客,景区,景点",
+    "aliases": "museum,博物馆",
+    "axis": "吸引物"
+  },
+  "TOUR-1-07": {
+    "name": "吸引物·主题乐园",
+    "subject": "attraction,touris,visitor,scenic,destination,landmark,旅游,游客,景区,景点",
+    "aliases": "theme park,amusement park,主题公园,游乐园",
+    "axis": "吸引物"
+  },
+  "TOUR-1-08": {
+    "name": "吸引物·冰雪景观",
+    "subject": "attraction,touris,visitor,scenic,destination,landmark,旅游,游客,景区,景点",
+    "aliases": "ice,snow,ski,冰雪,滑雪",
+    "axis": "吸引物"
+  },
+  "TOUR-1-09": {
+    "name": "吸引物·夜游",
+    "subject": "attraction,touris,visitor,scenic,destination,landmark,旅游,游客,景区,景点",
+    "aliases": "night,evening,夜游,夜间",
+    "axis": "吸引物"
+  },
+  "TOUR-1-10": {
+    "name": "吸引物·商业购物",
+    "subject": "attraction,touris,visitor,scenic,destination,landmark,旅游,游客,景区,景点",
+    "aliases": "shopping,retail,购物",
+    "axis": "吸引物"
+  },
+  "TOUR-1-11": {
+    "name": "吸引物·饮食体验",
+    "subject": "attraction,touris,visitor,scenic,destination,landmark,旅游,游客,景区,景点",
+    "aliases": "food,cuisine,gastronom,美食,饮食",
+    "axis": "吸引物"
+  },
+  "TOUR-2-01": {
+    "name": "景点可达·地铁",
+    "subject": "attraction,scenic,visitor,tourist,site,landmark,museum,景区,景点,游客,博物馆",
+    "aliases": "metro,subway,地铁",
+    "axis": "景点可达"
+  },
+  "TOUR-2-02": {
+    "name": "景点可达·公共汽车",
+    "subject": "attraction,scenic,visitor,tourist,site,landmark,museum,景区,景点,游客,博物馆",
+    "aliases": "bus,buses,公交",
+    "axis": "景点可达"
+  },
+  "TOUR-2-03": {
+    "name": "景点可达·接驳专线",
+    "subject": "attraction,scenic,visitor,tourist,site,landmark,museum,景区,景点,游客,博物馆",
+    "aliases": "shuttle,dedicated,接驳,专线",
+    "axis": "景点可达"
+  },
+  "TOUR-2-04": {
+    "name": "景点可达·徒步",
+    "subject": "attraction,scenic,visitor,tourist,site,landmark,museum,景区,景点,游客,博物馆",
+    "aliases": "walk,pedestrian,步行",
+    "axis": "景点可达"
+  },
+  "TOUR-2-05": {
+    "name": "景点可达·出租车",
+    "subject": "attraction,scenic,visitor,tourist,site,landmark,museum,景区,景点,游客,博物馆",
+    "aliases": "taxi,ride-hailing,打车,出租车",
+    "axis": "景点可达"
+  },
+  "TOUR-2-06": {
+    "name": "景点可达·跨城高铁",
+    "subject": "attraction,scenic,visitor,tourist,site,landmark,museum,景区,景点,游客,博物馆",
+    "aliases": "high-speed rail,高铁",
+    "axis": "景点可达"
+  },
+  "TOUR-2-07": {
+    "name": "景点可达·外围距离",
+    "subject": "attraction,scenic,visitor,tourist,site,landmark,museum,景区,景点,游客,博物馆",
+    "aliases": "outlying,suburb,remote,偏远,郊区",
+    "axis": "景点可达"
+  },
+  "TOUR-2-08": {
+    "name": "景点可达·无障碍",
+    "subject": "attraction,scenic,visitor,tourist,site,landmark,museum,景区,景点,游客,博物馆",
+    "aliases": "wheelchair,barrier-free,无障碍",
+    "axis": "景点可达"
+  },
+  "TOUR-2-09": {
+    "name": "景点可达·外语导引",
+    "subject": "attraction,scenic,visitor,tourist,site,landmark,museum,景区,景点,游客,博物馆",
+    "aliases": "english,bilingual,multilingual,英语,双语,多语",
+    "axis": "景点可达"
+  },
+  "TOUR-2-10": {
+    "name": "景点可达·预约门槛",
+    "subject": "attraction,scenic,visitor,tourist,site,landmark,museum,景区,景点,游客,博物馆",
+    "aliases": "reservation,booking,passport,预约,护照",
+    "axis": "景点可达"
+  },
+  "TOUR-3-01": {
+    "name": "住宿·经济型",
+    "subject": "hotel,accommodation,hostel,lodging,酒店,住宿,旅馆",
+    "aliases": "budget,economy,affordable,经济型,平价",
+    "axis": "住宿"
+  },
+  "TOUR-3-02": {
+    "name": "住宿·中档",
+    "subject": "hotel,accommodation,hostel,lodging,酒店,住宿,旅馆",
+    "aliases": "mid-range,midscale,midrange,中档",
+    "axis": "住宿"
+  },
+  "TOUR-3-03": {
+    "name": "住宿·高端",
+    "subject": "hotel,accommodation,hostel,lodging,酒店,住宿,旅馆",
+    "aliases": "luxury,upscale,five-star,五星,高端",
+    "axis": "住宿"
+  },
+  "TOUR-3-04": {
+    "name": "住宿·国际连锁",
+    "subject": "hotel,accommodation,hostel,lodging,酒店,住宿,旅馆",
+    "aliases": "international brand,international chain,国际品牌,国际连锁",
+    "axis": "住宿"
+  },
+  "TOUR-3-05": {
+    "name": "住宿·公寓",
+    "subject": "hotel,accommodation,hostel,lodging,酒店,住宿,旅馆",
+    "aliases": "apartment,公寓",
+    "axis": "住宿"
+  },
+  "TOUR-3-06": {
+    "name": "住宿·价格区间",
+    "subject": "hotel,accommodation,hostel,lodging,酒店,住宿,旅馆",
+    "aliases": "per night,rmb,cny,yuan,每晚,元",
+    "axis": "住宿"
+  },
+  "TOUR-3-07": {
+    "name": "住宿·季节波动",
+    "subject": "hotel,accommodation,hostel,lodging,酒店,住宿,旅馆",
+    "aliases": "peak,season,holiday,旺季,季节,节假日",
+    "axis": "住宿"
+  },
+  "TOUR-3-08": {
+    "name": "住宿·外籍登记",
+    "subject": "hotel,accommodation,hostel,lodging,酒店,住宿,旅馆",
+    "aliases": "passport,foreign guest,registration,护照,外宾,登记",
+    "axis": "住宿"
+  },
+  "TOUR-3-09": {
+    "name": "住宿·房间规模",
+    "subject": "hotel,accommodation,hostel,lodging,酒店,住宿,旅馆",
+    "aliases": "rooms,beds,客房,床位",
+    "axis": "住宿"
+  },
+  "TOUR-3-10": {
+    "name": "住宿·入住率",
+    "subject": "hotel,accommodation,hostel,lodging,酒店,住宿,旅馆",
+    "aliases": "occupancy,入住率",
+    "axis": "住宿"
+  },
+  "TOUR-3-11": {
+    "name": "住宿·服务品质",
+    "subject": "hotel,accommodation,hostel,lodging,酒店,住宿,旅馆",
+    "aliases": "service quality,rating,cleanliness,服务质量,评分,卫生",
+    "axis": "住宿"
+  }
+}
