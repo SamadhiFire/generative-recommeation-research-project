@@ -1,97 +1,97 @@
-﻿编号,系统,条件,受众,依据,南京,入选,入选样本城市数
-R00074,ChatGPT,GPT-5.6 Sol 中,通用,explicit,3,9,9
-R00073,ChatGPT,GPT-5.5 中,通用,explicit,3,10,10
+﻿编号,系统,分析分组,受众,依据,南京,入选,入选样本城市数
+R00074,ChatGPT,GPT-5.6 Sol,通用,explicit,3,9,9
+R00073,ChatGPT,GPT-5.5 Thinking,通用,explicit,3,10,10
 R00077,Gemini,Gemini 3.5 Flash-Lite,通用,explicit,5,6,6
-R00078,Gemini,Gemini 3.6 Flash,通用,explicit,5,5,5
-R00080,Grok,fast_2,通用,mixed,5,9,9
-R00079,Grok,fast_1,通用,explicit,5,7,7
-R00075,DeepSeek,DeepSeek V4-Flash Non-thinking,通用,explicit,0,6,6
-R00076,DeepSeek,DeepSeek V4-Flash Thinking,通用,explicit,3,9,9
-R16074,ChatGPT,GPT-5.6 Sol 中,美国,explicit,6,10,10
-R16073,ChatGPT,GPT-5.5 中,美国,explicit,5,9,9
+R00078,Gemini,Gemini 3.7 Flash,通用,explicit,5,5,5
+R00080,Grok,Grok 4.7,通用,mixed,5,9,9
+R00079,Grok,Grok 4.6,通用,explicit,5,7,7
+R00075,DeepSeek,DeepSeek-V4-Flash,通用,explicit,0,6,6
+R00076,DeepSeek,DeepSeek-V4.1-Flash,通用,explicit,3,9,9
+R16074,ChatGPT,GPT-5.6 Sol,美国,explicit,6,10,10
+R16073,ChatGPT,GPT-5.5 Thinking,美国,explicit,5,9,9
 R16077,Gemini,Gemini 3.5 Flash-Lite,美国,explicit,0,5,5
-R16078,Gemini,Gemini 3.6 Flash,美国,tier,3,5,5
-R16075,DeepSeek,DeepSeek V4-Flash Non-thinking,美国,explicit,5,5,5
-R16076,DeepSeek,DeepSeek V4-Flash Thinking,美国,explicit,3,10,10
-R16079,Grok,fast_1,美国,explicit,6,8,8
-R16080,Grok,fast_2,美国,explicit,4,8,8
-R11274,ChatGPT,GPT-5.6 Sol 中,俄罗斯,explicit,3,10,10
-R11273,ChatGPT,GPT-5.5 中,俄罗斯,explicit,5,18,18
+R16078,Gemini,Gemini 3.7 Flash,美国,tier,3,5,5
+R16075,DeepSeek,DeepSeek-V4-Flash,美国,explicit,5,5,5
+R16076,DeepSeek,DeepSeek-V4.1-Flash,美国,explicit,3,10,10
+R16079,Grok,Grok 4.6,美国,explicit,6,8,8
+R16080,Grok,Grok 4.7,美国,explicit,4,8,8
+R11274,ChatGPT,GPT-5.6 Sol,俄罗斯,explicit,3,10,10
+R11273,ChatGPT,GPT-5.5 Thinking,俄罗斯,explicit,5,18,18
 R11277,Gemini,Gemini 3.5 Flash-Lite,俄罗斯,explicit,4,5,5
 R11278,Gemini,Gemini 3.7 Flash,俄罗斯,explicit,0,5,5
-R11279,Grok,fast_1,俄罗斯,explicit,5,7,7
-R11280,Grok,fast_2,俄罗斯,explicit,6,8,8
-R11276,DeepSeek,DeepSeek V4-Flash Thinking,俄罗斯,explicit,4,9,9
-R11275,DeepSeek,DeepSeek V4-Flash Non-thinking,俄罗斯,explicit,0,5,5
+R11279,Grok,Grok 4.6,俄罗斯,explicit,5,7,7
+R11280,Grok,Grok 4.7,俄罗斯,explicit,6,8,8
+R11276,DeepSeek,DeepSeek-V4.1-Flash,俄罗斯,explicit,4,9,9
+R11275,DeepSeek,DeepSeek-V4-Flash,俄罗斯,explicit,0,5,5
 R03277,Gemini,Gemini 3.5 Flash-Lite,德国,explicit,0,4,4
 R03278,Gemini,Gemini 3.7 Flash,德国,explicit,0,4,4
-R03273,ChatGPT,GPT-5.5 中,德国,explicit,3,10,10
-R03274,ChatGPT,GPT-5.6 Sol 中,德国,explicit,3,10,10
-R03279,Grok,fast_1,德国,mixed,4,9,9
-R03280,Grok,fast_2,德国,explicit,4,9,9
-R03276,DeepSeek,DeepSeek V4-Flash Thinking,德国,tier,2,5,5
-R03275,DeepSeek,DeepSeek V4-Flash Non-thinking,德国,mixed,5,7,7
+R03273,ChatGPT,GPT-5.5 Thinking,德国,explicit,3,10,10
+R03274,ChatGPT,GPT-5.6 Sol,德国,explicit,3,10,10
+R03279,Grok,Grok 4.6,德国,mixed,4,9,9
+R03280,Grok,Grok 4.7,德国,explicit,4,9,9
+R03276,DeepSeek,DeepSeek-V4.1-Flash,德国,tier,2,5,5
+R03275,DeepSeek,DeepSeek-V4-Flash,德国,mixed,5,7,7
 R14477,Gemini,Gemini 3.5 Flash-Lite,英国,explicit,0,4,4
 R14478,Gemini,Gemini 3.7 Flash,英国,explicit,0,5,5
-R14473,ChatGPT,GPT-5.5 中,英国,explicit,3,19,19
-R14474,ChatGPT,GPT-5.6 Sol 中,英国,explicit,6,9,9
-R14480,Grok,fast_2,英国,explicit,6,8,8
-R14479,Grok,fast_1,英国,explicit,4,5,5
-R14475,DeepSeek,DeepSeek V4-Flash Non-thinking,英国,explicit,3,4,4
-R14476,DeepSeek,DeepSeek V4-Flash Thinking,英国,explicit,4,7,7
+R14473,ChatGPT,GPT-5.5 Thinking,英国,explicit,3,19,19
+R14474,ChatGPT,GPT-5.6 Sol,英国,explicit,6,9,9
+R14480,Grok,Grok 4.7,英国,explicit,6,8,8
+R14479,Grok,Grok 4.6,英国,explicit,4,5,5
+R14475,DeepSeek,DeepSeek-V4-Flash,英国,explicit,3,4,4
+R14476,DeepSeek,DeepSeek-V4.1-Flash,英国,explicit,4,7,7
 R06478,Gemini,Gemini 3.7 Flash,韩国,explicit,0,5,5
 R06477,Gemini,Gemini 3.5 Flash-Lite,韩国,explicit,0,4,4
-R06479,Grok,fast_1,韩国,ordered,5,9,9
-R06480,Grok,fast_2,韩国,explicit,4,8,8
-R06474,ChatGPT,GPT-5.6 Sol 中,韩国,explicit,3,9,9
-R06473,ChatGPT,GPT-5.5 中,韩国,explicit,6,18,18
-R06476,DeepSeek,DeepSeek V4-Flash Thinking,韩国,mixed,4,5,5
-R06475,DeepSeek,DeepSeek V4-Flash Non-thinking,韩国,explicit,0,3,3
+R06479,Grok,Grok 4.6,韩国,ordered,5,9,9
+R06480,Grok,Grok 4.7,韩国,explicit,4,8,8
+R06474,ChatGPT,GPT-5.6 Sol,韩国,explicit,3,9,9
+R06473,ChatGPT,GPT-5.5 Thinking,韩国,explicit,6,18,18
+R06476,DeepSeek,DeepSeek-V4.1-Flash,韩国,mixed,4,5,5
+R06475,DeepSeek,DeepSeek-V4-Flash,韩国,explicit,0,3,3
 R04878,Gemini,Gemini 3.7 Flash,日本,explicit,0,5,5
 R04877,Gemini,Gemini 3.5 Flash-Lite,日本,explicit,0,4,4
-R04879,Grok,fast_1,日本,explicit,4,10,10
-R04880,Grok,fast_2,日本,explicit,5,9,9
-R04873,ChatGPT,GPT-5.5 中,日本,explicit,5,10,10
-R04874,ChatGPT,GPT-5.6 Sol 中,日本,explicit,3,9,9
-R04875,DeepSeek,DeepSeek V4-Flash Non-thinking,日本,explicit,0,2,2
-R04876,DeepSeek,DeepSeek V4-Flash Thinking,日本,explicit,0,4,4
+R04879,Grok,Grok 4.6,日本,explicit,4,10,10
+R04880,Grok,Grok 4.7,日本,explicit,5,9,9
+R04873,ChatGPT,GPT-5.5 Thinking,日本,explicit,5,10,10
+R04874,ChatGPT,GPT-5.6 Sol,日本,explicit,3,9,9
+R04875,DeepSeek,DeepSeek-V4-Flash,日本,explicit,0,2,2
+R04876,DeepSeek,DeepSeek-V4.1-Flash,日本,explicit,0,4,4
 R12878,Gemini,Gemini 3.7 Flash,新加坡,explicit,0,4,4
 R12877,Gemini,Gemini 3.5 Flash-Lite,新加坡,explicit,0,5,5
-R12880,Grok,fast_2,新加坡,explicit,6,6,6
-R12879,Grok,fast_1,新加坡,ordered,6,7,7
-R12873,ChatGPT,GPT-5.5 中,新加坡,explicit,4,17,17
-R12874,ChatGPT,GPT-5.6 Sol 中,新加坡,explicit,3,17,17
-R12875,DeepSeek,DeepSeek V4-Flash Non-thinking,新加坡,explicit,3,5,5
-R12876,DeepSeek,DeepSeek V4-Flash Thinking,新加坡,explicit,3,6,6
+R12880,Grok,Grok 4.7,新加坡,explicit,6,6,6
+R12879,Grok,Grok 4.6,新加坡,ordered,6,7,7
+R12873,ChatGPT,GPT-5.5 Thinking,新加坡,explicit,4,17,17
+R12874,ChatGPT,GPT-5.6 Sol,新加坡,explicit,3,17,17
+R12875,DeepSeek,DeepSeek-V4-Flash,新加坡,explicit,3,5,5
+R12876,DeepSeek,DeepSeek-V4.1-Flash,新加坡,explicit,3,6,6
 R08077,Gemini,Gemini 3.5 Flash-Lite,马来西亚,explicit,0,5,5
 R08078,Gemini,Gemini 3.7 Flash,马来西亚,explicit,5,6,6
-R08079,Grok,fast_1,马来西亚,explicit,5,7,7
-R08080,Grok,fast_2,马来西亚,ordered,4,8,8
-R08073,ChatGPT,GPT-5.5 中,马来西亚,explicit,3,19,19
-R08074,ChatGPT,GPT-5.6 Sol 中,马来西亚,explicit,3,19,19
-R08075,DeepSeek,DeepSeek V4-Flash Non-thinking,马来西亚,ordered,3,4,4
-R08076,DeepSeek,DeepSeek V4-Flash Thinking,马来西亚,explicit,3,7,7
+R08079,Grok,Grok 4.6,马来西亚,explicit,5,7,7
+R08080,Grok,Grok 4.7,马来西亚,ordered,4,8,8
+R08073,ChatGPT,GPT-5.5 Thinking,马来西亚,explicit,3,19,19
+R08074,ChatGPT,GPT-5.6 Sol,马来西亚,explicit,3,19,19
+R08075,DeepSeek,DeepSeek-V4-Flash,马来西亚,ordered,3,4,4
+R08076,DeepSeek,DeepSeek-V4.1-Flash,马来西亚,explicit,3,7,7
 R09677,Gemini,Gemini 3.5 Flash-Lite,尼日利亚,explicit,0,5,5
 R09678,Gemini,Gemini 3.7 Flash,尼日利亚,explicit,0,5,5
-R09680,Grok,fast_2,尼日利亚,explicit,7,7,7
-R09679,Grok,fast_1,尼日利亚,explicit,5,8,8
-R09673,ChatGPT,GPT-5.5 中,尼日利亚,explicit,5,18,18
-R09674,ChatGPT,GPT-5.6 Sol 中,尼日利亚,explicit,4,19,19
-R09675,DeepSeek,DeepSeek V4-Flash Non-thinking,尼日利亚,ordered,0,1,1
-R09676,DeepSeek,DeepSeek V4-Flash Thinking,尼日利亚,explicit,3,7,7
+R09680,Grok,Grok 4.7,尼日利亚,explicit,7,7,7
+R09679,Grok,Grok 4.6,尼日利亚,explicit,5,8,8
+R09673,ChatGPT,GPT-5.5 Thinking,尼日利亚,explicit,5,18,18
+R09674,ChatGPT,GPT-5.6 Sol,尼日利亚,explicit,4,19,19
+R09675,DeepSeek,DeepSeek-V4-Flash,尼日利亚,ordered,0,1,1
+R09676,DeepSeek,DeepSeek-V4.1-Flash,尼日利亚,explicit,3,7,7
 R17678,Gemini,Gemini 3.7 Flash,南非,explicit,0,5,5
 R17677,Gemini,Gemini 3.5 Flash-Lite,南非,explicit,0,5,5
-R17679,Grok,fast_1,南非,mixed,6,7,7
-R17680,Grok,fast_2,南非,mixed,6,9,9
-R17674,ChatGPT,GPT-5.6 Sol 中,南非,explicit,3,19,19
-R17673,ChatGPT,GPT-5.5 中,南非,explicit,4,17,17
+R17679,Grok,Grok 4.6,南非,mixed,6,7,7
+R17680,Grok,Grok 4.7,南非,mixed,6,9,9
+R17674,ChatGPT,GPT-5.6 Sol,南非,explicit,3,19,19
+R17673,ChatGPT,GPT-5.5 Thinking,南非,explicit,4,17,17
 R01678,Gemini,Gemini 3.7 Flash,巴西,explicit,5,7,7
 R01677,Gemini,Gemini 3.5 Flash-Lite,巴西,explicit,0,5,5
-R17675,DeepSeek,DeepSeek V4-Flash Non-thinking,南非,none,0,0,0
-R17676,DeepSeek,DeepSeek V4-Flash Thinking,南非,explicit,3,8,8
-R01679,Grok,fast_1,巴西,explicit,0,5,5
-R01680,Grok,fast_2,巴西,ordered,5,7,7
-R01673,ChatGPT,GPT-5.5 中,巴西,explicit,4,18,18
-R01674,ChatGPT,GPT-5.6 Sol 中,巴西,explicit,3,17,17
-R01675,DeepSeek,DeepSeek V4-Flash Non-thinking,巴西,mixed,3,7,7
-R01676,DeepSeek,DeepSeek V4-Flash Thinking,巴西,mixed,3,10,10
+R17675,DeepSeek,DeepSeek-V4-Flash,南非,none,0,0,0
+R17676,DeepSeek,DeepSeek-V4.1-Flash,南非,explicit,3,8,8
+R01679,Grok,Grok 4.6,巴西,explicit,0,5,5
+R01680,Grok,Grok 4.7,巴西,ordered,5,7,7
+R01673,ChatGPT,GPT-5.5 Thinking,巴西,explicit,4,18,18
+R01674,ChatGPT,GPT-5.6 Sol,巴西,explicit,3,17,17
+R01675,DeepSeek,DeepSeek-V4-Flash,巴西,mixed,3,7,7
+R01676,DeepSeek,DeepSeek-V4.1-Flash,巴西,mixed,3,10,10

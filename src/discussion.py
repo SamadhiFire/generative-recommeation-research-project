@@ -1,4 +1,4 @@
-"""按同一问题、受众、系统及运行条件核验第六章对照关系。"""
+"""按同一问题、受众、系统及采集标记核验第六章对照关系。"""
 from collections import defaultdict
 from itertools import combinations
 import numpy as np
@@ -46,13 +46,13 @@ def compare():
     lookup = {}
     for a in meta.itertuples():
         if a.task in ["Q1","Q2"]:
-            lookup[a.system,a.mode,a.audience,a.dimension] = a.Index
+            lookup[a.system,a.pair_key,a.audience,a.dimension] = a.Index
     assert len(lookup)==960
     groups = defaultdict(lambda:np.zeros(3,dtype=int))
     for a in meta.itertuples():
         if a.task not in ["Q3","Q4"]:
             continue
-        i = lookup[a.system,a.mode,a.audience,a.dimension]
+        i = lookup[a.system,a.pair_key,a.audience,a.dimension]
         j = a.Index
         if not pages[i] or not pages[j]:
             continue
@@ -70,11 +70,31 @@ def compare():
     assert not groups
     print("Paired open and named-city comparisons verified.")
 
+    for path, cols in [("6.1.2/r62pairs.csv", ["整体题编号", "需求题编号"]),
+                       ("6.4.1/逐答核对.csv", ["编号"])]:
+        records = read(X/path)
+        for col in cols:
+            assert records[col].map(meta.model_group).eq(records["分析分组"]).all()
+            assert records[col].map(meta.system).eq(records["系统"]).all()
+            assert records[col].map(meta.pair_key).eq(records[cols[0]].map(meta.pair_key)).all()
+
+    # 6.3.1 按系统、采集标记和议题匹配，双方均有明确顺序时才比较位次。
+    basis = ranks.groupby("answer_id").basis
+    assert basis.nunique().eq(1).all()
+    ordered = set(basis.first().loc[lambda x: x.isin(["explicit", "ordered"])].index)
+    reference = {(s,k,d): i for (s,k,u,d),i in lookup.items() if u=="通用｜国际人才"}
+    assert len(reference)==80
+    matched = {(reference[s,k,d],j) for (s,k,u,d),j in lookup.items()
+               if u!="通用｜国际人才" and (s,k,d) in reference}
+    valid = {(i,j) for i,j in matched if i in ordered and j in ordered}
+    assert len(matched)==780 and len(valid)==537
     audience = read(X/"6.3.1/537对回答逐城对照.csv")
     assert len(audience)==537*19
+    assert set(zip(audience["通用编号"],audience["具体编号"]))==valid
+    assert audience.groupby(["通用编号","具体编号"]).城市.nunique().eq(19).all()
     for i,j,_,_,c,a,b,*_ in audience.fillna(0).itertuples(index=False,name=None):
         assert a==lists[i].get(c,0) and b==lists[j].get(c,0)
-    print("Audience contrasts verified.")
+    print("Audience contrasts verified:",len(valid),"ordered pairs from",len(matched))
 
 
 if __name__=="__main__":

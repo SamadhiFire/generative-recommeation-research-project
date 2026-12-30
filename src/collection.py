@@ -24,7 +24,15 @@ def check_collection():
     for row in q.itertuples():
         assert prompts[(row.task,row.audience,row.target_city,row.dimension)]==row.prompt_en, row.question_id
     a = sample()
-    assert a.groupby(["system","question_id"])["mode"].nunique().eq(2).all()
+    # 分析分组用于样本汇总，系统内配对使用采集标记。
+    assert a[["model_group","pair_key"]].notna().all().all()
+    assert a.groupby(["system","question_id"])["model_group"].nunique().eq(2).all()
+    assert a.groupby(["system","question_id"])["pair_key"].nunique().eq(2).all()
+    assert a.groupby(["system","pair_key"]).model_group.nunique().eq(1).all()
+    assert a.groupby("system").model_group.nunique().eq(2).all()
+    groups = a.groupby("model_group")
+    assert groups.ngroups == 8 and groups.question_id.nunique().eq(2400).all()
+    assert groups.system.nunique().eq(1).all()
     counts = a.groupby(["system","task"]).size()
     observed = read(DIR/"sample_counts.csv").set_index(["system","task"]).answers
     assert counts.eq(observed).all()
