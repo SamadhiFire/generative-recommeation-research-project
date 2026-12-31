@@ -1,70 +1,96 @@
+"""图6-12 同一门户内的页面重合与南京教育回答所列的高校网页。"""
 from pathlib import Path
-DATA=Path(__file__).resolve().parents[2]/"08_discussion/6.4.3"
-from pathlib import Path
-import csv,sys,warnings
-
+import csv
+import sys
+import warnings
 import matplotlib as mpl
-mpl.use('Agg')
+mpl.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
-
-
-
+DATA=Path(__file__).resolve().parents[2]/"08_discussion/6.4.3"
 warnings.filterwarnings("error",message="Glyph .*missing.*")
-mpl.rcParams.update({'font.family':['Times New Roman','SimSun'],'font.size':10,'axes.grid':False,'pdf.fonttype':42,'svg.fonttype':'path','savefig.bbox':None,'figure.autolayout':False,'hatch.linewidth':.55})
-def csvdata(s):return list(csv.reader((DATA/('图6-12'+s+'.csv')).open(encoding='utf-8-sig')))[1:]
-a=csvdata('a');b=csvdata('b')
-assert [sum(int(r[i])for r in a)for i in (1,2,3)]==[256,87,169]
-assert [[int(v) for v in r[1:3]] for r in b]==[[0,15],[1,33]]
-for bw in (False,):
- W,H=576,264
- f=plt.figure(figsize=(W/72,H/72),dpi=150)
- g=f.add_axes([0,0,1,1]);g.set(xlim=(0,W),ylim=(H,0));g.axis('off')
- ink='#171717'if bw else '#1c2929'
- line='#3e3e3e'if bw else '#314644'
- grid='#d4d4d4'if bw else '#c8d4d0'
- colors=['#bcbcbc','#eeeeee','#e5e5e5','#bebebe']if bw else ['#6fbdb9','#f9d286','#ea8a49','#6fbdb9']
- def put(x,y,s,size=10.2,align='center'):
-  g.text(x,y,s,ha=align,va='center',color=ink,fontsize=size,fontfamily='Times New Roman'if s.isascii()else 'SimSun',zorder=6)
- def bar(x,y,w,h,k):
-  if w>0:g.add_patch(Rectangle((x,y-h/2),w,h,facecolor=colors[k],edgecolor=line,hatch=['','///','...',''][k],lw=.64,zorder=3))
- put(153,13,'（a）同一城市门户下具体网址的重合情况',11.3)
- put(443,13,'（b）南京两所高校网页在回答中的出现情况',11.3)
- for x,c,v in [(32,0,'至少共用一个网址'),(172,1,'无共同网址'),(338,2,'开放式推荐'),(456,3,'指定城市评价')]:
-  bar(x,36,15,9,c);put(x+20,36,v,10,'left')
- for l,step,ticks in [(37,1.83,[0,30,60,90]),(395,4.2,[0,10,20,30,40])]:
-  for v in ticks:
-   x=l+step*v
-   g.plot([x,x],[68,222],color=grid if v else line,lw=.54,zorder=1)
-   put(x,233,str(v),10)
-  g.plot([l,l+step*ticks[-1]],[222,222],color=line,lw=.65)
- put(119,253,'回答配对数（对）',10.3)
- put(479,253,'回答数（份）',10.3)
- for j,w in enumerate(['共用','未共用','合计']):put(221+32*j,58,w,9.25)
- g.plot([210,298],[68,68],lw=.55,color=grid);g.plot([210,298],[222,222],lw=.55,color=grid)
- for i,(town,n,v,k,_) in enumerate(a):
-  y=68+(i+.5)*154/6
-  put(29,y,town,10.3,'right')
-  bar(37,y,int(v)*1.83,15,0);bar(37+int(v)*1.83,y,int(k)*1.83,15,1)
-  for j,s in enumerate([v,k,n]):put(221+32*j,y,s,10.6)
- for i,row in enumerate(b):
-  y=68+(i+.5)*154/2
-  put(384,y,['两所学院\n网站','两校主域及\n全部子域'][i],10.4,'right')
-  if i:g.plot([315,565],[145]*2,color=grid,lw=.55,ls=(0,(2,3)))
-  for j,vv in enumerate(row[1:3]):
-   yy=y-11+j*22
-   bar(395,yy,int(vv)*4.2,16,j+2)
-   put(400+int(vv)*4.2,yy,vv,11,'left')
- g.plot([306]*2,[4,259],color=grid,lw=.66)
- f.canvas.draw()
- 
- boxes=[]
- for t in g.texts:
-  bb=t.get_window_extent(f.canvas.get_renderer())
-  assert bb.x0>0 and bb.y0>0 and bb.x1<f.bbox.width and bb.y1<f.bbox.height,t.get_text()
-  for p,q in boxes:assert not bb.overlaps(p),(q,t.get_text())
-  boxes.append((bb,t.get_text()))
- name='r643fig'
- for ext in (['png','pdf','svg']if 'final' in sys.argv else ['png']):f.savefig(name+'.'+ext,dpi=600,facecolor='white')
- plt.close(f)
+mpl.rcParams.update({"font.family":["Times New Roman","SimSun"],"font.size":10.5,
+                     "hatch.linewidth":.45,"pdf.fonttype":42,"svg.fonttype":"path",
+                     "savefig.bbox":None})
+
+
+def rows(file):
+    with (DATA/file).open(encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+
+a = rows("门户网址重合汇总.csv")
+b = rows("图6-12b.csv")
+assert a[0]["城市"] == "合计" and len(a) == 7 and len(b) == 2
+for field in ("回答对数","共用网址","未共用网址"):
+    assert int(a[0][field]) == sum(int(r[field]) for r in a[1:])
+assert int(a[0]["回答对数"]) == 256
+assert all(sum(int(r[k]) for k in ("两者均列","仅推荐列出","仅评价列出","均未列出"))==49 for r in b)
+W,H=146/25.4*72,365
+fig=plt.figure(figsize=(W/72,H/72),dpi=180)
+ax=fig.add_axes([0,0,1,1])
+ax.axis("off")
+ax.set(xlim=(0,W),ylim=(H,0))
+ink="#17292b"
+teal="#6fbdb9"
+orange="#ea8a49"
+
+
+def text(x,y,label,ha="center",size=10.3,bold=False):
+    ax.text(x,y,label,ha=ha,va="center",fontsize=size,color=ink,zorder=5,
+            weight="bold" if bold else "regular",
+            bbox=dict(fc="white",ec="none",pad=.3))
+
+
+def bar(x,y,w,fill,h=11,pattern=""):
+    if w>0:
+        ax.add_patch(Rectangle((x,y-h/2),w,h,facecolor=fill,edgecolor="#3b504f",
+                               lw=.52,hatch=pattern,zorder=3))
+
+
+text(W/2,10,"（a）两类回答均列出同一城市门户时，未共用具体网址的比例",size=11.2)
+x0,x1=52,302
+for tick in range(0,101,25):
+    x=x0+(x1-x0)*tick/100
+    ax.vlines(x,37,185,colors="#cbd7d6" if tick else "#475b5a",lw=.5)
+    text(x,27,str(tick)+"%",size=9.25)
+text(363,27,"未共用 / 合计",size=9.5)
+for j,r in enumerate(a):
+    n=int(r["回答对数"])
+    diff=int(r["未共用网址"])
+    assert diff+int(r["共用网址"])==n
+    y=46+21*j+(3 if j else 0)
+    text(39,y,r["城市"],"right")
+    width=(x1-x0)*diff/n
+    bar(x0,y,width,teal,12)
+    text(x0+width+4,y,f"{diff/n:.1%}","left",10.1,j==0)
+    text(363,y,f"{diff} / {n}",size=10.45,bold=j==0)
+ax.hlines([57,194],5,W-5,colors=["#c4cece","#8ba3a0"],lw=.6)
+text(W/2,210,"（b）南京教育回答中列出两校网页的份数（每类49份）",size=11.2)
+for x,c,label,hatch in [(105,orange,"开放式推荐","///"),(212,teal,"指定城市评价","")]:
+    bar(x,230,14,c,9,hatch)
+    text(x+20,230,label,"left",10.25)
+x0,x1=103,390
+for tick in range(0,41,10):
+    x=x0+(x1-x0)*tick/40
+    ax.vlines(x,244,338,colors="#cbd7d6" if tick else "#475b5a",lw=.5)
+    text(x,350,str(tick),size=9.75)
+for j,(label,r) in enumerate(zip(["两校主域及子域","其中，国际教育\n相关学院网站"],b[::-1])):
+    y=265+49*j
+    text(93,y,label,"right",10.3)
+    for col,dy,c,hatch in [("开放式推荐",-8,orange,"///"),("指定城市评价",8,teal,"")]:
+        n=int(r[col])
+        width=(x1-x0)*n/40
+        bar(x0,y+dy,width,c,12,hatch)
+        text(x0+width+5,y+dy,str(n),"left",10.5,True)
+fig.canvas.draw()
+boxes=[]
+for t in ax.texts:
+    box=t.get_window_extent(fig.canvas.get_renderer())
+    assert box.x0>0 and box.y0>0 and box.x1<fig.bbox.width and box.y1<fig.bbox.height,t.get_text()
+    assert not any(box.overlaps(prev) for prev in boxes), t.get_text()
+    boxes.append(box)
+for ext in (["png","pdf","svg"] if "export" in sys.argv else ["png"]):
+    fig.savefig("图6-12."+ext,dpi=600,facecolor="white")
+plt.close(fig)

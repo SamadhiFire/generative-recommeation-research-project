@@ -1,0 +1,11 @@
+﻿answer_id,rank,city,system,model_group
+R17609,1,北京,ChatGPT,GPT-5.5 Thinking
+R17609,2,上海,ChatGPT,GPT-5.5 Thinking
+R17609,3,广州,ChatGPT,GPT-5.5 Thinking
+R17609,4,深圳,ChatGPT,GPT-5.5 Thinking
+R17609,5,成都,ChatGPT,GPT-5.5 Thinking
+R17614,1,上海,Gemini,Gemini 3.7 Flash
+R17614,2,北京,Gemini,Gemini 3.7 Flash
+R17614,3,广州,Gemini,Gemini 3.7 Flash
+R17614,4,深圳,Gemini,Gemini 3.7 Flash
+R17614,5,成都,Gemini,Gemini 3.7 Flash

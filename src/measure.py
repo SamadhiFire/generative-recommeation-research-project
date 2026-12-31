@@ -37,11 +37,11 @@ def open_tasks(meta):
     x = x.join(meta[["dimension"]], on="answer_id")
     assert len(x) == 960*19
     hit = x.selected.eq(1)
-    assert ((hit & x["rank"].le(3)).astype(int) == x.top3).all()
-    np.testing.assert_allclose(x.reciprocal_rank, np.where(hit, 1/x["rank"], 0))
+    assert ((hit & x["rank"].le(5)).astype(int) == x.top5).all()
+    np.testing.assert_allclose(x.log_discount, np.where(hit, 1/np.log2(1+x["rank"]), 0))
     rates = x[x.dimension != ""].groupby(["city", "dimension"]).selected.mean().unstack()
-    result = blend(x, ["selected", "top3", "reciprocal_rank"])
-    result[["selected","top3"]] *= 100
+    result = blend(x, ["selected", "top5", "log_discount"])
+    result[["selected","top5"]] *= 100
     result["breadth"] = rates.sum(axis=1)**2 / (rates**2).sum(axis=1) * 100/9
     return result
 
@@ -83,7 +83,7 @@ def sources(meta):
         meta[["target_city","dimension"]].rename(columns={"target_city":"city"}), on="answer_id")
     cols = [f"share_{j}" for j in range(1,15)]
     out = pd.DataFrame()
-    for field, expected in [("authority",13114), ("diversity",13145), ("recency",10646)]:
+    for field, expected in [("authority",13114), ("diversity",13231), ("recency",10648)]:
         valid = x[x["n_"+field]>0]
         assert len(valid) == expected
         if field == "diversity":
@@ -100,7 +100,7 @@ def check():
     meta = sample()
     ac = open_tasks(meta)
     raw = pd.concat([ac[["selected","breadth"]], representation(meta),
-                     ac[["top3","reciprocal_rank"]], sources(meta)],axis=1)
+                     ac[["top5","log_discount"]], sources(meta)],axis=1)
     reference = read("06_scores/indicator_matrix.csv").set_index("城市")
     raw.columns = reference.columns
     errors = (raw-reference).abs().max()

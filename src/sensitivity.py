@@ -32,15 +32,16 @@ def recommendation(meta):
         read("02_visibility/city_mentions.csv"),on=["answer_id","city"],validate="one_to_one")
     x = x.join(meta[["dimension"]],on="answer_id")
     cols = []
-    for k in [2,3,4]:
+    for k in [4,5,6]:
         name = f"前{k}位百分比"
         x[name] = 100*(x["rank"].le(k)&x.selected.eq(1))
         cols.append(name)
     x["对数折扣"] = x.selected/np.log2(1+x["rank"])
-    score = blend(x,cols+["reciprocal_rank","对数折扣"])
+    x["倒数折扣"] = x.selected/x["rank"]
+    score = blend(x,cols+["对数折扣","倒数折扣"])
     check = read("04_recommendation/discount_comparison.csv").set_index("城市")
-    np.testing.assert_allclose(score.loc[check.index,["reciprocal_rank","对数折扣"]],
-                               check[["正式C2","替代C2"]])
+    np.testing.assert_allclose(score.loc[check.index,["对数折扣","倒数折扣"]],
+                               check[["对数折扣","倒数折扣"]])
     return score
 
 
@@ -55,7 +56,8 @@ def evaluate():
             a,b = s[base].rank(),s[other].rank()
             values.append([base,other,a.corr(b),(a-b).abs().mean(),(a-b).abs().max()])
     report = pd.DataFrame(values,columns=["基准","调整","秩相关","平均绝对秩差","最大绝对秩差"])
-    np.testing.assert_allclose(report["秩相关"],[.9912,.9842,.9351,.9754,1,.9947,1],atol=.00005)
+    expected = read("05_sources/sensitivity_summary.csv")
+    pd.testing.assert_frame_equal(report,expected,check_dtype=False,atol=1e-9,rtol=0)
     return recommendation(meta),s,report
 
 

@@ -8,6 +8,8 @@ GROUPS = {"生成式可见性":[0,1],"生成式表征性":[2,3,4,5,6],
 
 
 def entropy_index(values):
+    if not np.isfinite(values).all():
+        raise ValueError("Missing or non-finite indicator")
     span = np.ptp(values, axis=0)
     if (span <= 0).any():
         raise ValueError("Constant indicator")
@@ -42,7 +44,7 @@ def solve(matrix):
     z,h,w = entropy_index(matrix.to_numpy())
     variants = weights(w)
     scores = z @ variants.T * 100
-    ranks = (-scores).argsort(axis=0).argsort(axis=0)+1
+    ranks = competition_ranks(scores)
     decomposition = {}
     by_indicator = []
     for name,ids in GROUPS.items():
@@ -55,6 +57,64 @@ def solve(matrix):
     np.testing.assert_allclose(parts.iloc[:,1::2].sum(axis=1),scores[:,0])
     return variants, scores, ranks, parts, pd.DataFrame(
         by_indicator,columns=["一级指标","二级指标","标准化信息熵","全局权重","组内权重"])
+
+
+
+def competition_ranks(values):
+    """1 + the count of strictly higher scores in each column."""
+    return pd.DataFrame(values).rank(method="min", ascending=False).to_numpy(dtype=int)
+
+
+def evaluation_tables(matrix):
+    """Reconstruct section 4.5 from the unrounded city matrix."""
+    values = matrix.to_numpy(dtype=float)
+    z, entropy, w = entropy_index(values)
+    shares = z/z.sum(axis=0)
+    variants, scores, ranks, parts, info = solve(matrix)
+    np.testing.assert_array_equal(np.argsort(values, axis=0), np.argsort(z, axis=0))
+    np.testing.assert_array_equal(z.min(axis=0), 0)
+    np.testing.assert_array_equal(z.max(axis=0), 1)
+    groups = []
+    subscores = []
+    errors = [abs(w.sum()-1), np.max(abs(shares.sum(axis=0)-1))]
+    for group, ids in GROUPS.items():
+        total = w[ids].sum()
+        local = info["组内权重"].to_numpy()[ids]
+        groups.append([group, total])
+        errors.extend([abs(local.sum()-1), np.max(abs(total*local-w[ids]))])
+        subscores.append(100*(z[:, ids]@local))
+    upper = pd.DataFrame(groups, columns=["一级指标","一级指标权重"])
+    wg = upper["一级指标权重"].to_numpy()
+    errors.append(abs(wg.sum()-1))
+    assert max(errors) < 1e-15, errors
+    sub = np.column_stack(subscores)
+    contribution = sub * wg
+    np.testing.assert_allclose(sub, parts.iloc[:,::2], rtol=0, atol=1e-12)
+    np.testing.assert_allclose(contribution, parts.iloc[:,1::2], rtol=0, atol=1e-12)
+    total = contribution.sum(axis=1)
+    assert np.max(abs(total-scores[:,0])) < 1e-12
+    np.testing.assert_array_equal(competition_ranks(total)[:,0], ranks[:,0])
+    subranks = competition_ranks(sub)
+    np.testing.assert_array_equal(subranks, competition_ranks(parts.iloc[:,::2]))
+    # Check the 171 gaps in the order used in Chapter 5.
+    pairs = read("06_scores/chapter5/city_pairs.csv")
+    left = matrix.index.get_indexer(pairs["在前城市"])
+    right = matrix.index.get_indexer(pairs["在后城市"])
+    assert min(left.min(),right.min()) >= 0
+    n = len(z)
+    assert len(pairs) == len({tuple(sorted(x)) for x in zip(left,right)}) == n*(n-1)//2
+    assert (left != right).all()
+    gaps = scores[left,0]-scores[right,0]
+    differences = contribution[left]-contribution[right]
+    assert np.max(abs(gaps-differences.sum(axis=1))) < 1e-12
+    np.testing.assert_allclose(gaps, pairs["综合分差"], atol=1e-9, rtol=0)
+    np.testing.assert_allclose(differences, pairs[list(GROUPS)], atol=1e-9, rtol=0)
+    return {
+        "standardized": pd.DataFrame(z,index=matrix.index,columns=matrix.columns).reset_index(),
+        "entropy_shares": pd.DataFrame(shares,index=matrix.index,columns=matrix.columns).reset_index(),
+        "group_weights": upper,
+        "group_ranks": pd.DataFrame(subranks,index=matrix.index,columns=GROUPS.keys()).reset_index(),
+    }
 
 
 def verify(matrix):
@@ -77,4 +137,3 @@ if __name__=="__main__":
     raw, matrix = check()
     parts, indicators = verify(matrix)
     print(parts.round(4).to_string())
-
