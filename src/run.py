@@ -4,7 +4,7 @@ import hashlib
 
 import numpy as np
 import pandas as pd
-from measure import read, check, ROOT
+from measure import read, check, calculate, ROOT
 from scores import verify, solve, evaluation_tables
 from collection import check_collection
 from distinctiveness import check_features
@@ -69,6 +69,28 @@ def comparison_summary(frames):
     return pd.DataFrame(rows, columns=["分项","二级指标","比较组数","主要优势组数","占本分项比较组数的比例"])
 
 
+def reproduce():
+    """仅用采集与编码记录复算，所有输出都留在忽略目录中。"""
+    raw = calculate()
+    variants, points, ranks, parts, info = solve(raw)
+    related = [raw.columns[i] for i in (0, 7, 8)]
+    names = (["基准", "二级指标等权"] + ["剔除" + item for item in raw.columns] +
+             [mode + "，仅保留" + item for mode in ("重新赋权", "固定合计权重") for item in related] +
+             ["一级指标等权"])
+    out = ROOT / "build" / "core"
+    out.mkdir(parents=True, exist_ok=True)
+    tables = {
+        "city_results": raw.assign(综合得分=points[:, 0], 综合排名=ranks[:, 0]).sort_values("综合排名"),
+        "indicator_weights": info, "contributions": parts,
+        "weights": pd.DataFrame(variants, index=pd.Index(names, name="方案"), columns=raw.columns),
+        "scores": pd.DataFrame(points, index=raw.index, columns=names),
+        "ranks": pd.DataFrame(ranks, index=raw.index, columns=names),
+    }
+    for name, frame in tables.items():
+        frame.to_csv(out / (name + ".csv"), index=name != "indicator_weights", encoding="utf-8-sig")
+    print("19 cities, 12 indicators and 21 weighting scenarios calculated in build/core/.")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Run Python without -O to retain validation checks.")
@@ -80,6 +102,9 @@ def main():
     adaptation()
     self_check()
     sources()
+    if not (ROOT / "06_scores/indicator_matrix.csv").is_file():
+        reproduce()
+        return
     verify_sources()
     recommendations, source_checks, changes = evaluate()
     decomposition = verify_recommendation()

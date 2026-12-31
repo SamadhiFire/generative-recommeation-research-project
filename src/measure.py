@@ -96,19 +96,32 @@ def sources(meta):
     return out.round({"authority":4,"diversity":6,"recency":6})
 
 
-def check():
+def calculate():
     meta = sample()
     ac = open_tasks(meta)
     raw = pd.concat([ac[["selected","breadth"]], representation(meta),
                      ac[["top5","log_discount"]], sources(meta)],axis=1)
+    raw.index.name = "城市"
+    raw.columns = ["生成式提及率", "跨维度可见广度", "表征主题丰富度", "表征独特性",
+                   "信息具体度", "评价倾向", "跨文化适配度", "优先推荐率", "推荐位次",
+                   "来源权威性", "来源多样性", "来源时新性"]
+    assert raw.shape == (19, 12) and raw.index.is_unique and np.isfinite(raw.to_numpy()).all()
+    return raw
+
+
+def check():
+    raw = calculate()
     reference = read("06_scores/indicator_matrix.csv").set_index("城市")
-    raw.columns = reference.columns
+    assert raw.columns.equals(reference.columns) and set(raw.index) == set(reference.index)
     errors = (raw-reference).abs().max()
     assert raw.index.is_unique and not raw.isna().any().any()
     assert errors.max() < 1e-9, errors
     print('12 indicators verified. Maximum absolute error:', errors.max())
     return raw.loc[reference.index], reference
 if __name__=="__main__":
-    check()
+    if (ROOT/"06_scores/indicator_matrix.csv").exists():
+        check()
+    else:
+        print(calculate())
 
 
