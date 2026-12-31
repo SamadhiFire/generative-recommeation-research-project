@@ -1,4 +1,4 @@
-"""5.5.1 两个等权层级的全局权重、图5-18名次及171对城市的先后次序。"""
+"""5.5.1 两个等权层级的全局权重、图5-19名次及171组城市的先后次序。"""
 from itertools import combinations
 
 import numpy as np
@@ -52,5 +52,5 @@ def verify_equal_weighting(matrix):
     for name, frame in tables.items():
         pd.testing.assert_frame_equal(frame, read("07_robustness/"+name+".csv"),
                                       check_exact=False, rtol=1e-12, atol=1e-12)
-    print("5.5.1 verified: both weighting levels, figure 5-18 and 171 city pairs.")
+    print("5.5.1 verified: both weighting levels, figure 5-19 and 171 city pairs.")
     return tables

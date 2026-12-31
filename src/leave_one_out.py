@@ -1,4 +1,4 @@
-"""第5.5.2节：逐项剔除二级指标，复核表5-7和图5-19。"""
+"""第5.5.2节：逐项剔除二级指标，复核表5-6和图5-20。"""
 import numpy as np
 import pandas as pd
 
@@ -47,5 +47,5 @@ def verify_omissions(matrix):
     for name, frame in tables.items():
         pd.testing.assert_frame_equal(frame, read("07_robustness/"+name+".csv"),
                                       check_exact=False, rtol=1e-12, atol=1e-12)
-    print("5.5.2 verified: 12 omissions, table 5-7, figure 5-19, 197/228 changes within one rank.")
+    print("5.5.2 verified: 12 omissions, table 5-6, figure 5-20, 197/228 changes within one rank.")
     return tables

@@ -48,7 +48,7 @@ def source_detail():
     parts = per.groupby(["city","dimension"])[fields].mean()
     assert len(parts)==190
     rows = []
-    for label, overall in [("整体评价",True),("指定需求评价",False)]:
+    for label, overall in [("整体评价",True),("分维度评价",False)]:
         block = parts[(parts.index.get_level_values(1)=="") == overall]
         means = block.groupby(level=0).mean()
         means.insert(0,"有效回答数",per[per.dimension.eq("") == overall].groupby("city").size())

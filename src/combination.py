@@ -1,4 +1,4 @@
-"""5.5.3 三项指标的等级相关与组合调整后的表5-8。"""
+"""5.5.3 三项指标的等级相关与组合调整后的表5-7。"""
 from itertools import combinations
 
 import numpy as np
@@ -62,5 +62,5 @@ def verify_combinations(matrix):
     for name, frame in tables.items():
         pd.testing.assert_frame_equal(frame, read("07_robustness/"+name+".csv"),
                                       check_exact=False, rtol=1e-12, atol=1e-12)
-    print("5.5.3 verified: 3 correlations, 6 weighting scenarios and table 5-8.")
+    print("5.5.3 verified: 3 correlations, 6 weighting scenarios and table 5-7.")
     return tables

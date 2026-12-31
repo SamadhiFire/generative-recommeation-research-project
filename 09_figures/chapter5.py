@@ -143,7 +143,7 @@ def visibility():
                         "ytick.color":"#182A39","xtick.labelsize":9,"ytick.labelsize":9,
                         "lines.linewidth":1.2,"lines.markersize":5})
 def visibility_by_topic():
-    """图5-6。每类问题共96份回答，标注该城市在相应问题下的推荐率。"""
+    """图5-6。每个维度有96份回答，标注两城在相应维度下的入选率。"""
     from decimal import Decimal, ROUND_HALF_UP
     tasks = pd.read_csv(ROOT/"06_scores/chapter5/fig56r.csv")
     assert tasks["回答数"].eq(96).all() and len(tasks)==9
@@ -151,7 +151,7 @@ def visibility_by_topic():
     OUT.mkdir(exist_ok=True)
     fig=plt.figure(figsize=(6.7,4.52),dpi=150)
     ax=fig.add_axes([.196,.12,.776,.797])
-    ax.set(xlim=(0,100),ylim=(8.56,-.56),xticks=np.arange(0,101,10),yticks=np.arange(9),yticklabels=tasks["信息需求"])
+    ax.set(xlim=(0,100),ylim=(8.56,-.56),xticks=np.arange(0,101,10),yticks=np.arange(9),yticklabels=tasks["城市维度"])
     ax.set_axisbelow(True)
     ax.grid(axis='x',lw=.46,color='#dbe3e7')
     ax.tick_params(length=2.6)
@@ -165,8 +165,69 @@ def visibility_by_topic():
             value=Decimal(int(t0))*100/96
             ax.text(float(value)+1.8,y1,str(value.quantize(Decimal('0.01'),rounding=ROUND_HALF_UP)),ha='left',va='center',fontsize=9.2,bbox=dict(fc='white' if round(y1)%2==0 else '#f5f7f8',ec='none',pad=.18))
     ax.legend(loc='lower center',bbox_to_anchor=(.43,1.008),ncol=2,frameon=False,fontsize=10,handlelength=1,handletextpad=.45,columnspacing=2.6,borderaxespad=0)
-    ax.set_xlabel('推荐率（%）',labelpad=5)
+    ax.set_xlabel('不同维度下的城市入选率（%）',labelpad=5)
     fig.savefig(OUT/"图5-6.png",dpi=600,facecolor="white")
+    plt.close(fig)
+
+
+@matplotlib.rc_context({"font.family":["Times New Roman","SimSun"], "font.size":9.5,
+                        "text.color":"#182A39","axes.labelcolor":"#182A39","axes.labelsize":9.5,
+                        "axes.edgecolor":"#546375","axes.linewidth":.65,"xtick.color":"#182A39",
+                        "ytick.color":"#182A39","xtick.labelsize":9,"ytick.labelsize":9})
+def representation():
+    """图5-8。上图使用全样本指标，下图限于明确来源国的回答。"""
+    data = ROOT/"06_scores/chapter5"
+    scores = pd.read_csv(data/"r57.csv").sort_values("分项排名")
+    pairs = pd.read_csv(data/"r58.csv").set_index("城市", verify_integrity=True)
+    c = scores["城市"].tolist()
+    assert len(c) == len(pairs) == 19 and set(c) == set(pairs.index)
+    pairs = pairs.loc[c]
+    sel = pairs[["表征主题丰富度","表征独特性"]].to_numpy()
+    np.testing.assert_allclose(sel, scores[["表征主题丰富度","表征独特性"]])
+    fields = [task + label for task in ("整体评价","分维度评价")
+              for label in ("信息具体度","跨文化适配度","深层适配单元平均占比")]
+    ph = pairs[fields].to_numpy()
+    ordb = np.arange(len(c))
+    ink, teal, red = "#182A39", PALETTE[0], PALETTE[3]
+    def tidy(ax,axis):
+        ax.set_axisbelow(True)
+        ax.grid(axis=axis,lw=.46,color='#dbe3e7')
+        ax.tick_params(length=2.6)
+    fig=plt.figure(figsize=(6.7,8.98),dpi=150)
+    ax=fig.add_axes([.102,.624,.87,.33])
+    ax.set(xlim=(17.35,23.58),ylim=(26,74),xticks=range(18,24),yticks=range(30,71,10))
+    ax.set_xlabel('表征主题丰富度（%）',labelpad=5);ax.set_ylabel('表征独特性（分）',labelpad=6)
+    tidy(ax,'both')
+    fig.text(.51,.984,'(a)  主题覆盖与城市特征的独特性',va='top',ha='center',fontsize=10.5)
+    offset={'西安':(6,0),'深圳':(7,0),'重庆':(6,0),'济南':(0,8),'沈阳':(0,11),'天津':(-6,-2),'成都':(6,-1),'广州':(7,-1),'厦门':(0,-9),'长春':(-6,0),'南京':(-6,0),'武汉':(6,0),'上海':(-6,3),'杭州':(6,0),'宁波':(-6,1),'青岛':(6,0),'大连':(-6,0),'北京':(6,0),'哈尔滨':(6,0)}
+    notes=[]
+    for i,ci in enumerate(c):
+        xx,yy=sel[i,:2];mk={'深圳':'^','西安':'s','杭州':'D'}.get(ci,'o')
+        col=red if ci in ('深圳','西安') else ('#ea8a49' if ci=='杭州' else teal)
+        ax.scatter(xx,yy,marker=mk,s=35 if mk!='o' else 21,facecolor=col,edgecolor=ink,lw=.48,zorder=3)
+        dx,dy=offset[ci]
+        notes.append(ax.annotate(ci,(xx,yy),xytext=(dx,dy),textcoords='offset points',va='center',ha='center' if dx==0 else 'left' if dx>0 else 'right',fontsize=9.3,bbox=dict(fc='white',ec='none',pad=.22)))
+    fig.canvas.draw()
+    boxes=[t.get_bbox_patch().get_window_extent() for t in notes]
+    assert not any(one.overlaps(other) for i,one in enumerate(boxes) for other in boxes[:i])
+    for i in range(2):
+        xpos=.107+.457*i
+        a=fig.add_axes([xpos,.065,.399,.423])
+        a.set(ylim=(18.59,-.59),yticks=np.arange(19),yticklabels=np.array(c)[ordb]if i==0 else [])
+        if not i:a.set(xlim=(44.6,52.4),xticks=[45,46,47,48,49,50,51,52],xlabel='信息具体度（分）')
+        else:a.set(xlim=(.109,.281),xticks=np.arange(.12,.281,.04),xlabel='跨文化适配度（分）')
+        a.xaxis.labelpad=4
+        a.set_title(['(b)  不同提问下的信息具体度','(c)  不同提问下的跨文化适配度'][i],fontsize=10.2,pad=8)
+        tidy(a,'x');a.tick_params(axis='y',length=0,pad=6,labelsize=9.1)
+        for j,ii in enumerate(ordb):
+            if j%2==1:a.axhspan(j-.5,j+.5,color='#f3f6f7',zorder=-2)
+            a.plot([ph[ii,i],ph[ii,i+3]],[j,j],lw=1.02,color='#84949a',zorder=2)
+        for col,mk,ci,na in [(teal,'o',i,'整体评价'),(red,'^',i+3,'分维度评价')]:
+            a.plot(ph[ordb,ci],np.arange(19),marker=mk,markersize=4.75,mfc=col,mec=ink,mew=.44,ls='none',label=na,zorder=4)
+    a.legend(loc='center',bbox_to_anchor=(.522,.535),bbox_transform=fig.transFigure,frameon=False,ncol=2,fontsize=9.55,handletextpad=.3,handlelength=1.2,columnspacing=2.6)
+
+    OUT.mkdir(exist_ok=True)
+    fig.savefig(OUT/"图5-8.png",dpi=600,facecolor="white")
     plt.close(fig)
 
 
@@ -289,6 +350,7 @@ def positions():
 if __name__=="__main__":
     weights()
     visibility()
+    representation()
     contributions()
     robustness()
     positions()

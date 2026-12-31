@@ -1,4 +1,4 @@
-"""第五章第 5.4.1 节。按城市计算等级相关，再按无序城市对比较领先方。"""
+"""第五章第 5.4.1 节。按城市计算等级相关，再逐组核对两城在各分项的先后次序。"""
 from itertools import combinations
 
 import numpy as np
@@ -33,7 +33,7 @@ def association_tables(matrix):
         same = diff[left].gt(0) == diff[right].gt(0)
         rows.append([left, right, rho.loc[left, right], len(keys), same.sum(), (~same).sum()])
         diff[left+"与"+right+"同序"] = same.astype(int)
-    summary = pd.DataFrame(rows, columns=["分项一", "分项二", "Spearman等级相关系数", "城市对数", "同序对数", "反序对数"])
+    summary = pd.DataFrame(rows, columns=["分项一", "分项二", "Spearman等级相关系数", "城市比较组数", "同序组数", "反序组数"])
 
     lead = diff[visible].gt(0)
     both = lead == diff[priority].gt(0)

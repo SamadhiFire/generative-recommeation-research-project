@@ -1,4 +1,4 @@
-"""第5.4.3节。按未舍入的分项贡献复核图5-17a、表5-6与两类任务的补偿关系。"""
+"""第5.4.3节。按未舍入的分项贡献复核图5-18、表5-5与两类任务的补偿关系。"""
 from itertools import combinations
 
 import numpy as np
@@ -46,7 +46,7 @@ def compensation_tables(matrix):
         cols = COLUMNS + ["名次间距", "两类任务各有领先"]
         np.testing.assert_allclose(frame[cols], old[cols], rtol=0, atol=1e-10)
 
-    # 表5-6的列顺序沿用正文。这里只用于三个案例的分差对照，不参与赋权。
+    # 表5-5的列顺序沿用正文。这里只用于三个案例的分差对照，不参与赋权。
     cases = differences(CASES)
     assert (cases["开放式推荐"] * cases["指定城市评价"] < 0).all()
     assert (cases["指定城市评价"].abs() < cases["开放式推荐"].abs()).all()
@@ -61,5 +61,5 @@ def verify_compensation(matrix):
     for name, frame in tables.items():
         pd.testing.assert_frame_equal(frame, read("06_scores/chapter5/" + name + ".csv"),
                                       check_exact=False, rtol=1e-12, atol=1e-12)
-    print("5.4.3 verified: 171 pairs, 18 adjacent gaps and 3 comparisons in table 5-6.")
+    print("5.4.3 verified: 171 pairs, 18 adjacent gaps and 3 comparisons in table 5-5.")
     return tables

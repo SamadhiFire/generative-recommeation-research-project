@@ -36,6 +36,39 @@ def inventory():
     print("Archive checksums verified.")
 
 
+def comparison_summary(frames):
+    """第5.3节。四个分项分别确定领先方，用组内加权分差解释分项差距。"""
+    from itertools import combinations
+    spec = [
+        ("生成式可见性", "可见性领先城市", ["生成式提及率","跨维度可见广度"]),
+        ("生成式表征性", "表征性领先城市", ["表征主题丰富度","表征独特性","信息具体度","评价倾向","跨文化适配度"]),
+        ("生成式推荐性", "推荐性领先城市", ["优先推荐率","推荐位次"]),
+        ("来源支撑性", "分项领先城市", ["来源权威性","来源多样性","来源时新性"]),
+    ]
+    scores = read("06_scores/contributions.csv").set_index("城市", verify_integrity=True)
+    expected = {frozenset(pair) for pair in combinations(scores.index, 2)}
+    assert len(expected) == 171 and len(frames) == len(spec)
+    rows = []
+    for frame, (group, leader, indicators) in zip(frames, spec):
+        if "方案" in frame:
+            frame = frame.loc[frame["方案"] == "基准"]
+        keys = {frozenset(pair) for pair in zip(frame[leader], frame["比较城市"])}
+        assert keys == expected and len(frame) == len(keys)
+        unit = "计入分差" if group == "生成式可见性" else "加权分差"
+        delta = frame[[name + unit for name in indicators]].to_numpy()
+        points = scores[group+"得分"]
+        gap = frame[leader].map(points) - frame["比较城市"].map(points)
+        np.testing.assert_allclose(delta.sum(axis=1), gap, atol=1e-8, rtol=0)
+        assert gap.gt(0).all() and (np.diff(np.sort(delta, axis=1)[:, -2:], axis=1) > 1e-10).all()
+        # 取正向优势最大项，不能将抵消优势的负分差按绝对值计入。
+        key = "主要优势来源" if "主要优势来源" in frame else "正向分差最大的指标"
+        np.testing.assert_array_equal(np.array(indicators)[delta.argmax(axis=1)], frame[key])
+        for item in indicators:
+            count = int(frame[key].eq(item).sum())
+            rows.append([group, item, len(frame), count, count/len(frame)])
+    return pd.DataFrame(rows, columns=["分项","二级指标","比较组数","主要优势组数","占本分项比较组数的比例"])
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Run Python without -O to retain validation checks.")
@@ -56,11 +89,15 @@ def main():
     compare()
     out = ROOT/"build"
     out.mkdir(exist_ok=True)
-    verify_visibility().to_csv(out/"pairs531.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
-    verify_representation(matrix).to_csv(out/"pairs532.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
-    verify_recommendation_pairs().to_csv(out/"pairs533.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
+    visible = verify_visibility()
+    represented = verify_representation(matrix)
+    recommended = verify_recommendation_pairs()
     source_pairs, ages = verify_source_pairs()
-    for name, frame in [("pairs534r",source_pairs),("age534",ages)]:
+    summary = comparison_summary([visible, represented, recommended, source_pairs])
+    pd.testing.assert_frame_equal(summary, read("06_scores/chapter5/advantage_summary.csv"),
+                                  rtol=0, atol=1e-12)
+    for name, frame in [("pairs531",visible), ("pairs532",represented), ("pairs533",recommended),
+                        ("pairs534r",source_pairs), ("age534",ages), ("advantage_summary",summary)]:
         frame.to_csv(out/(name+".csv"),index=False,encoding="utf-8-sig",lineterminator="\n")
     for name, frame in verify_associations(matrix).items():
         frame.to_csv(out/(name+".csv"), index=False, encoding="utf-8-sig", lineterminator="\n")

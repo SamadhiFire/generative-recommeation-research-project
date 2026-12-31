@@ -1,4 +1,4 @@
-"""5.5.4：核对图5-20、附录表C-1，并与5.4.3的城市对逐一匹配。"""
+"""5.5.4：核对图5-21、附录表C-1，并与5.4.3的城市比较逐组匹配。"""
 from itertools import combinations
 import numpy as np
 import pandas as pd
@@ -67,5 +67,5 @@ def verify_rank_stability():
     for name, frame in tables.items():
         pd.testing.assert_frame_equal(frame, read("07_robustness/"+name+".csv"),
                                       check_exact=False, rtol=1e-12, atol=1e-12)
-    print("5.5.4 verified: 19 scenarios, 171 pairs, figure 5-20 and appendix table C-1.")
+    print("5.5.4 verified: 19 scenarios, 171 pairs, figure 5-21 and appendix table C-1.")
     return tables

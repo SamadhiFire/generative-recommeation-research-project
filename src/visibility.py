@@ -1,4 +1,4 @@
-"""5.3.1：还原入选记录、两项分项计入分和全部不重复城市对。"""
+"""5.3.1：还原入选记录、两项分项计入分和171组不重复的城市比较。"""
 from itertools import combinations
 
 import numpy as np
@@ -37,14 +37,14 @@ def visibility_tables():
     known = read("06_scores/contributions.csv").set_index("城市")
     np.testing.assert_allclose(score, known.loc[score.index,"生成式可见性得分"], rtol=0, atol=1e-10)
     np.testing.assert_array_equal(score.rank(ascending=False,method="min"),archive["分项排名"])
-    detail = read("06_scores/chapter5/fig56r.csv").set_index("信息需求")
+    detail = read("06_scores/chapter5/fig56r.csv").set_index("城市维度")
     assert detail["回答数"].eq(96).all() and len(detail)==9 and detail.index.is_unique
     counts.columns = [s.split(" ",1)[1] for s in counts]
     for city in ["西安","大连"]:
         n = counts.loc[city,detail.index]
         np.testing.assert_array_equal(n,detail[city+"入选数"])
-        np.testing.assert_allclose(n*100/96,detail[city+"推荐率（%）"])
-    # 每对均以前者（可见性较高的城市）减后者，负值表示该项落后。
+        np.testing.assert_allclose(n*100/96,detail[city+"入选率（%）"])
+    # 每组均以前者（可见性较高的城市）减后者，负值表示该项落后。
     rows = []
     for a,b in combinations(score.sort_values(ascending=False).index, 2):
         df, db = points.loc[a]-points.loc[b]

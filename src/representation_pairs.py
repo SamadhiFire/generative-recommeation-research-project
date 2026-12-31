@@ -56,17 +56,17 @@ def check_tasks():
     np.testing.assert_allclose(fig[INDICATORS[:2]], original.loc[fig.index, INDICATORS[:2]])
     fields = ["信息具体度","跨文化适配度","深层适配单元平均占比"]
     assert matched[fields].notna().all().all()
-    for task, label, n in [("Q3","整体评价",88), ("Q4","指定需求评价",792)]:
+    for task, label, n in [("Q3","整体评价",88), ("Q4","分维度评价",792)]:
         part = matched[matched.task==task].groupby("城市")
         assert part.size().eq(n).all()
         np.testing.assert_allclose(part[fields].mean().loc[fig.index], fig[[label+s for s in fields]],
                                    rtol=0, atol=1e-9)
-    assert (fig["整体评价信息具体度"] < fig["指定需求评价信息具体度"]).all()
-    assert (fig["整体评价跨文化适配度"] > fig["指定需求评价跨文化适配度"]).all()
+    assert (fig["整体评价信息具体度"] < fig["分维度评价信息具体度"]).all()
+    assert (fig["整体评价跨文化适配度"] > fig["分维度评价跨文化适配度"]).all()
 
 
 def check_examples():
-    # 表5-3按回答和语义单元双键核对。用原始分，未反向换算。
+    # 表5-2按回答和语义单元双键核对。用原始分，未反向换算。
     keys = ["answer_id", "unit_id"]
     expected = [("R06601","U001",6,0), ("R06601","U007",4,1),
                 ("R06601","U012",1,0), ("R06545","U013",3.5,1)]
@@ -86,6 +86,6 @@ def verify_representation(matrix):
     pd.testing.assert_frame_equal(pairs, read(BASE+"pairs532.csv"), rtol=0, atol=1e-8)
     check_tasks()
     check_examples()
-    print("5.3.2 verified: 171 city pairs, figures 5-7 and 5-8, and four examples in table 5-3.")
+    print("5.3.2 verified: 171 city pairs, figures 5-7 and 5-8, and four examples in table 5-2.")
     return pairs
 

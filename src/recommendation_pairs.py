@@ -1,4 +1,4 @@
-"""第5.3.3节。核对完整位次分布，分解171对城市的推荐性分差。"""
+"""第5.3.3节。核对完整位次分布，分解171组城市的推荐性分差。"""
 from itertools import combinations
 
 import numpy as np
@@ -114,6 +114,6 @@ def verify_recommendation_pairs():
     assert len(pairs) == 171 and pairs["主要优势来源"].value_counts().to_dict() == {"优先推荐率":113, "推荐位次":58}
     assert pairs["两项指标排序"].value_counts().to_dict() == {"同向":164, "反向":6, "优先推荐率相同":1}
     assert (pairs["提及率差（百分点）"] > 1e-10).sum() == 168
-    print("5.3.3 verified: 960 answers, 171 city pairs, figures 5-9 to 5-11 and table 5-4.")
+    print("5.3.3 verified: 960 answers, 171 city pairs, figures 5-9 to 5-11 and table 5-3.")
     return pairs
 
