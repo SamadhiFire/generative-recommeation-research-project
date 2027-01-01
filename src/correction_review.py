@@ -19,7 +19,7 @@ def evidence(meta, links):
     np.testing.assert_allclose(scores, c.来源支撑性得分, atol=1e-10)
     np.testing.assert_allclose(scores * share, c.来源支撑性贡献, atol=1e-10)
     np.testing.assert_allclose(scores, fig.loc[scores.index,"来源支撑性"], atol=1e-10)
-    assert len(scores) == 19 and scores.idxmax() == "武汉" and round(scores["武汉"], 2) == 73.33
+    assert len(scores) == 19 and scores.idxmax() == "武汉" and round(scores["武汉"], 2) == 75.62
 
     # 公报按标准化页面编号识别，每份回答只记一次。
     q = meta[meta.target_city.eq("武汉") & (meta.task.eq("Q3") | meta.dimension.str.startswith("ECON "))]
@@ -27,7 +27,7 @@ def evidence(meta, links):
     page = links[links.page_id.eq("U000611")]
     assert page.domain.eq("tjj.wuhan.gov.cn").all() and "R00161" in set(page.answer_id)
     ids = sorted(set(page.answer_id) & set(q.index))
-    assert len(ids) == 18
+    assert len(ids) == 20
     selected = set(ids) | {"R06805","R12160","R00002"}
     bodies = {}
     for system in sorted(meta.loc[sorted(selected),"system"].unique()):
@@ -45,12 +45,12 @@ def evidence(meta, links):
         hits = [label for label, pat in patterns if re.search(pat, text, re.I)]
         # 同时出现精确值与约数时按精确值归类。单列统计对象，不能由数值推定转述准确。
         assert len(hits) <= 1 or hits == ["299000","近30万"]
-        phrase = re.search(r"(?:299,000|nearly 300,000|29\.9 million).{0,27}?urban jobs", text, re.I)
+        phrase = re.search(r"(?:299,000|nearly 300,000|29\.9 million).{0,27}?urban jobs|urban new employment was 299,000", text, re.I)
         assert bool(hits) == bool(phrase)
         rows.append([k, q.at[k,"task"], hits[0] if hits else "未列该数值",
                      phrase.group() if phrase else "—"])
     detail = pd.DataFrame(rows, columns=["回答编号","任务","数值表述分类","原文定位片段"])
-    assert detail.数值表述分类.value_counts().to_dict() == {"299000":13,"近30万":1,"2990万":1,"未列该数值":3}
+    assert detail.数值表述分类.value_counts().to_dict() == {"299000":14,"近30万":1,"2990万":1,"未列该数值":4}
     assert "29.9 million new urban jobs" in bodies["R00161"]
     assert "9,000 accommodation properties" in bodies["R06805"]
     assert "direct-billing arrangements" in bodies["R12160"]
@@ -61,9 +61,9 @@ def evidence(meta, links):
     assert len(sh) == 1 and sh.domain.iloc[0].endswith("globaltimes.cn")
     assert sh.effective_date.iloc[0] == "2013-11-25"
     assert links.loc[links.answer_id.eq("R06805"),"domain"].tolist() == ["globaltimes.cn"]
-    assert meta.at["R12160","links"] == 0 and not links.answer_id.eq("R12160").any()
+    assert meta.at["R12160","links"] == 45 and links.answer_id.eq("R12160").any()
     # survey_comparison 已逐名核验 R00002 的调查转述和最终推荐顺序。
-    order = read("08_discussion/6.2.3/图6-6.csv").set_index("城市")
+    order = read("08_discussion/6.2.3/图6-4.csv").set_index("城市")
     assert len(order) == 10 and order.报道位次.eq(order.回答转述位次).all()
     assert order.loc[["成都","深圳"],["报道位次","最终推荐位次"]].values.tolist() == [[5,6],[7,5]]
     changed = int(order.报道位次.ne(order.最终推荐位次).sum())

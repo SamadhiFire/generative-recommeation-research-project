@@ -66,7 +66,7 @@ def competition_ranks(values):
 
 
 def evaluation_tables(matrix):
-    """Reconstruct section 4.5 from the unrounded city matrix."""
+    """Reconstruct section 4.5 from archived measurements without rounding weights or contributions."""
     values = matrix.to_numpy(dtype=float)
     z, entropy, w = entropy_index(values)
     shares = z/z.sum(axis=0)

@@ -83,7 +83,7 @@ def sources(meta):
         meta[["target_city","dimension"]].rename(columns={"target_city":"city"}), on="answer_id")
     cols = [f"share_{j}" for j in range(1,15)]
     out = pd.DataFrame()
-    for field, expected in [("authority",13114), ("diversity",13231), ("recency",10648)]:
+    for field, expected in [("authority",16442), ("diversity",16533), ("recency",13645)]:
         valid = x[x["n_"+field]>0]
         assert len(valid) == expected
         if field == "diversity":

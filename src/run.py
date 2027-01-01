@@ -69,6 +69,55 @@ def comparison_summary(frames):
     return pd.DataFrame(rows, columns=["分项","二级指标","比较组数","主要优势组数","占本分项比较组数的比例"])
 
 
+def source_results(raw):
+    """由公开的逐答记录重算来源检验及第六章的信源对照。"""
+    from collections import defaultdict
+    from itertools import combinations
+    from measure import sample
+    from source_review import LABELS, source_review
+    from sensitivity import source_tests
+    from source_overlap import section621
+    from task_sources import matched, portal_tables
+    from survey_comparison import survey_data
+
+    meta = sample()
+    results = source_review(raw[LABELS])
+    scenarios, results["sensitivity_summary"] = source_tests(meta)
+    results["source_scenarios"] = scenarios.reset_index()
+    links = read("08_discussion/6.2.1/normalized_links.csv.gz")
+    assert len(links) == 277913 and not links.duplicated(["answer_id", "page_id"]).any()
+    assert links.answer_id.isin(meta.index).all()
+    sites, pages = defaultdict(set), defaultdict(set)
+    for i, site, page in links[["answer_id", "site_id", "page_id"]].itertuples(index=False, name=None):
+        sites[i].add(site)
+        pages[i].add(page)
+
+    records = read("04_recommendation/ranks.csv").merge(
+        read("02_visibility/city_mentions.csv"), on=["answer_id", "city"], validate="one_to_one")
+    orders = defaultdict(dict)
+    for row in records[records.selected.eq(1)].itertuples():
+        orders[row.answer_id][row.city] = row.rank
+    rec = meta[meta.task.isin(["Q1", "Q2"])]
+    lookup = {(a.system, a.pair_key, a.audience, a.dimension): a.Index for a in rec.itertuples()}
+    assert len(lookup) == len(rec) == 960
+    top = {i: {city: pos for city, pos in orders[i].items() if pos <= 5} for i in rec.index}
+    rows = []
+    for _, group in rec[rec.task.eq("Q2")].groupby("question_id"):
+        for i, j in combinations(group.index, 2):
+            if group.at[i, "system"] != group.at[j, "system"]:
+                rows.append([i, j, top[i] == top[j], len(sites[i] & sites[j]), len(pages[i] & pages[j])])
+    pairs = pd.DataFrame(rows, columns=["回答甲", "回答乙", "前五同序", "共同站点数", "共同网址数"])
+    overlap = section621(meta, records, pairs, links, check_local=False)
+    results["source_overlap"] = overlap["表6-4.csv"]
+    eligible = matched(meta, lookup, orders, sites, pages)
+    results["portal_comparison"], _ = portal_tables(eligible, links, check_local=False)
+    survey = survey_data(meta, records, links)
+    results["survey_comparison"] = survey["同一报道41份回答.csv"]
+    return results
+
+
+
+
 def reproduce():
     """仅用采集与编码记录复算，所有输出都留在忽略目录中。"""
     raw = calculate()
@@ -88,6 +137,9 @@ def reproduce():
     }
     for name, frame in tables.items():
         frame.to_csv(out / (name + ".csv"), index=name != "indicator_weights", encoding="utf-8-sig")
+    for name, frame in source_results(raw).items():
+        frame.to_csv(out / (name + ".csv"), index=False, encoding="utf-8-sig")
+    print("Source coding, seven sensitivity tests, system weighting and link comparisons verified.")
     print("19 cities, 12 indicators and 21 weighting scenarios calculated in build/core/.")
 
 
@@ -102,8 +154,8 @@ def main():
     adaptation()
     self_check()
     sources()
+    reproduce()
     if not (ROOT / "06_scores/indicator_matrix.csv").is_file():
-        reproduce()
         return
     verify_sources()
     recommendations, source_checks, changes = evaluate()

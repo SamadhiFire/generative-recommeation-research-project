@@ -38,7 +38,7 @@ def source_detail():
     check["diversity"] = (hill-1)*100/13
     # 年龄区间只用于解释时新性，不替代连续衰减得分。
     dated = data.loc[data.recency.notna()].copy()
-    assert dated.age_months.notna().all() and len(dated)==58107
+    assert dated.age_months.notna().all() and len(dated)==114818
     dated["不超过12个月（%）"] = dated.age_months.le(12)*100
     dated["超过36个月（%）"] = dated.age_months.gt(36)*100
     fields = ["时新性","不超过12个月（%）","超过36个月（%）"]
@@ -112,8 +112,8 @@ def verify_source_pairs():
     pd.testing.assert_frame_equal(pairs,read(BASE+"pairs534r.csv"),rtol=0,atol=1e-8)
     pd.testing.assert_frame_equal(age,read(BASE+"age534.csv"),rtol=0,atol=1e-9)
     base = pairs[pairs.方案=="基准"]
-    assert len(base)==171 and base.三项均领先.eq("是").sum()==25
-    assert base["正向分差最大的指标"].value_counts().reindex(LABELS).tolist()==[79,32,60]
+    assert len(base)==171 and base.三项均领先.eq("是").sum()==18
+    assert base["正向分差最大的指标"].value_counts().reindex(LABELS).tolist()==[105,18,48]
     print("5.3.4 verified: 171 pairs x 3 schemes, figures 5-12 to 5-14, cases and source ages.")
     return pairs,age
 

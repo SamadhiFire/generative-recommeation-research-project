@@ -45,8 +45,7 @@ def recommendation(meta):
     return score
 
 
-def evaluate():
-    meta = sample()
+def source_tests(meta):
     s = source_scenarios(meta)
     checks = {"权威性":["五档等距","剔除无证据暂定记录"],"多样性":["二阶Hill数"],
               "时新性":["半衰期36个月","半衰期60个月","半衰期96个月","保留日期证据"]}
@@ -56,6 +55,12 @@ def evaluate():
             a,b = s[base].rank(),s[other].rank()
             values.append([base,other,a.corr(b),(a-b).abs().mean(),(a-b).abs().max()])
     report = pd.DataFrame(values,columns=["基准","调整","秩相关","平均绝对秩差","最大绝对秩差"])
+    return s, report
+
+
+def evaluate():
+    meta = sample()
+    s, report = source_tests(meta)
     expected = read("05_sources/sensitivity_summary.csv")
     pd.testing.assert_frame_equal(report,expected,check_dtype=False,atol=1e-9,rtol=0)
     return recommendation(meta),s,report

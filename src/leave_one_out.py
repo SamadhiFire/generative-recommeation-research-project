@@ -36,8 +36,8 @@ def omission_tables(matrix):
     # 分母为城市数乘以剔除方案数，每次比较均以该城市的基准名次为参照。
     change = shifts.abs().to_numpy()
     assert change.shape == (19, 12)
-    assert (change == 0).sum() == 126 and (change == 1).sum() == 71
-    assert round(100 * (change <= 1).mean(), 2) == 86.40
+    assert (change == 0).sum() == 129 and (change == 1).sum() == 64
+    assert round(100 * (change <= 1).mean(), 2) == 84.65
     shifts.insert(0, "基准名次", baseline)
     return {"table57": table, "fig519": shifts.sort_values("基准名次").reset_index()}
 

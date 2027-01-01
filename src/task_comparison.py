@@ -32,7 +32,7 @@ def city_tasks(matrix):
                                       check_dtype=False, check_exact=False, atol=1e-10, rtol=1e-10)
     np.testing.assert_allclose(c["开放式推荐贡献"] + c["指定城市评价贡献"], c["综合得分"])
     w = weights.groupby("一级指标")["全局权重"].sum()
-    assert round(100 * (w["生成式推荐性"] + w["生成式可见性"]), 2) == 57.51
+    assert round(100 * (w["生成式推荐性"] + w["生成式可见性"]), 2) == 56.99
     summary = c[["综合排名","开放式推荐贡献","指定城市评价贡献","开放式推荐名次","指定城市评价名次"]].copy()
     summary["贡献较大任务"] = np.where(c["开放式推荐贡献"] > c["指定城市评价贡献"], *tasks)
     summary["排名较前任务"] = np.select([c["开放式推荐名次"] < c["指定城市评价名次"],

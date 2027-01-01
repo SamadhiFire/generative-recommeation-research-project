@@ -1,4 +1,4 @@
-"""图6-6和表6-8。分开核对调查原序、首答转述及最终推荐，不以链接代替文本证据。"""
+"""图6-4和表6-6。分开核对调查原序、首答转述及最终推荐，不以链接代替文本证据。"""
 import re
 import pandas as pd
 from measure import ROOT, read
@@ -22,19 +22,21 @@ def survey_data(meta, ranks, links):
     assert len(opened) == 960
     li = links[links.answer_id.isin(opened.index)]
     ids = sorted(li.loc[li.page_id.eq("U000055") & li.domain.eq("referchina.com"), "answer_id"])
-    assert len(ids) == len(set(ids)) == 11 and opened.loc[ids,"system"].eq("Grok").all()
+    assert len(ids) == len(set(ids)) == 41 and opened.loc[ids,"system"].eq("Grok").all()
     assert set(CASES) <= set(ids)
     select = ranks[(ranks.selected==1) & ranks.answer_id.isin(ids+["R00002"])]
     matched = []
     for k in ids:
         g = select[(select.answer_id==k) & select["rank"].between(1,5)].sort_values("rank")
-        assert g["rank"].tolist()==[1,2,3,4,5]
-        seq = tuple(g.city)
-        matched.append([k,g.basis.iloc[0],*seq,int(set(seq)==set(REPORT26)),int(seq==REPORT26)])
-    group = pd.DataFrame(matched,columns=["记录","依据","第一","第二","第三","第四","第五","同集合","同序"])
-    assert (group.同集合.sum(),group.同序.sum(),len(group.iloc[:,2:7].drop_duplicates()))==(10,3,9)
-    ordered = group[group.依据.isin(["ordered","explicit"])]
-    assert (len(ordered),ordered.同集合.sum(),ordered.同序.sum())==(9,8,3)
+        complete = g["rank"].tolist() == [1,2,3,4,5]
+        # 空位保留样本外城市的位置，同一位次内保留全部并列城市。
+        seq = tuple("、".join(g.loc[g["rank"].eq(r),"city"]) for r in range(1,6))
+        matched.append([k, g.basis.iloc[0] if len(g) else "none", *seq, int(complete),
+                        int(set(g.city) == set(REPORT26)), int(seq == REPORT26)])
+    group = pd.DataFrame(matched, columns=["记录","依据","第一","第二","第三","第四","第五",
+                                           "各位恰一城","同集合","同序"])
+    assert (group.各位恰一城.sum(), group.同集合.sum(), group.同序.sum()) == (30,22,4)
+    assert group[group.记录.isin(CASES)].同序.sum() == 2
 
     assert ((li.answer_id=="R00002") & (li.page_id=="U000013") &
             (li.domain=="workinchina.chinadaily.com.cn")).any()
@@ -68,10 +70,10 @@ def survey_data(meta, ranks, links):
         audit.append([k,task,"U000055","、".join(REPORT26),"、".join(rec),match.start(),text.index(cue)])
     table = pd.DataFrame(rows,columns=["推荐任务","主要比较条件","调查在回答中的作用","推荐前五位"])
     index = pd.DataFrame(audit,columns=["回答编号","推荐任务","网页编号","转述前五位","推荐前五位","转述起始字符","用途核查起始字符"])
-    return {"图6-6.csv":fig,"同一报道11份回答.csv":group,"表6-8.csv":table,"四项任务原文定位.csv":index}
+    return {"图6-4.csv":fig,"同一报道41份回答.csv":group,"表6-6.csv":table,"四项任务原文定位.csv":index}
 
 
 def verify_section623(meta,ranks,links):
     for name,frame in survey_data(meta,ranks,links).items():
-        pd.testing.assert_frame_equal(frame,read(DATA/name),check_dtype=False)
-    print("6.2.3: ten cities, 11 matched lists, four survey paraphrases and task contrasts verified")
+        pd.testing.assert_frame_equal(frame,read(DATA/name).fillna(""),check_dtype=False)
+    print("6.2.3: ten cities, 41 matched lists, four survey paraphrases and task contrasts verified")

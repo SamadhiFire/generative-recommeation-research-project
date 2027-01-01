@@ -49,7 +49,8 @@ def compensation_tables(matrix):
     # 表5-5的列顺序沿用正文。这里只用于三个案例的分差对照，不参与赋权。
     cases = differences(CASES)
     assert (cases["开放式推荐"] * cases["指定城市评价"] < 0).all()
-    assert (cases["指定城市评价"].abs() < cases["开放式推荐"].abs()).all()
+    # 南京与武汉的指定城市评价分差超过开放式推荐分差，抵消比例可超过100%。
+    assert (cases["指定城市评价"].abs() > cases["开放式推荐"].abs()).tolist() == [False, False, True]
     cases["指定城市评价抵消开放式推荐分差的比例（%）"] = (
         100 * cases["指定城市评价"].abs() / cases["开放式推荐"].abs())
     cases.index.names = ["前一城市", "后一城市"]

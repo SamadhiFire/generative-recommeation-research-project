@@ -143,10 +143,10 @@ def task_comparison():
     np.testing.assert_array_equal(a[:, 0] * b[:, 0] < 0, pairs.两类任务各有领先)
     opposite = pairs[pairs.两类任务各有领先.eq(1)]
     close = pairs[pairs.综合分差.lt(1)]
-    assert len(opposite) == 52 and opposite.两类任务领先方均保持的方案数.eq(19).sum() == 14
+    assert len(opposite) == 53 and opposite.两类任务领先方均保持的方案数.eq(19).sum() == 14
     assert len(close) == 11 and close.两类任务各有领先.eq(1).all()
-    assert close.综合次序逆转的方案数.min() >= 4
-    assert close.两类任务领先方均保持的方案数.ge(16).sum() == 9
+    assert close.综合次序逆转的方案数.min() >= 5
+    assert close.两类任务领先方均保持的方案数.ge(16).sum() == 10
     return {"各方案两类任务贡献与名次": detail, "城市两类任务相对名次": city.reset_index(),
             "城市间两类任务优势与综合次序": pairs.reset_index()}
 

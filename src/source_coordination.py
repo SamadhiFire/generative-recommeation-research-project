@@ -15,8 +15,8 @@ def portal_pairs(ok, meta, links):
             if x in urls and y in urls:
                 rows.append([city, host, x, y, meta.at[x,"system"], meta.at[y,"task"], len(urls[x] & urls[y])])
     detail = pd.DataFrame(rows, columns="城市 门户主机 推荐编号 评价编号 系统 评价任务 共有页面数".split())
-    assert len(detail)==256 and detail.推荐编号.nunique()==138
-    assert detail.系统.eq("ChatGPT").sum()==197 and detail.共有页面数.gt(0).sum()==87
+    assert len(detail)==387 and detail.推荐编号.nunique()==226
+    assert detail.系统.eq("ChatGPT").sum()==197 and detail.共有页面数.gt(0).sum()==127
     summary = []
     for city, group in detail.groupby("城市", sort=False):
         n = len(group)
@@ -28,7 +28,7 @@ def portal_pairs(ok, meta, links):
 def university_pairs(ok, links):
     # 纳入南京入选且两侧均有链接的教育配对，区别于6.2.2的前五位子样本。
     nj = ok[ok.城市.eq("南京") & ok.需求.str.startswith("EDU")].copy()
-    assert len(nj)==49 and nj.入选位次.le(5).sum()==45
+    assert len(nj)==69 and nj.入选位次.le(5).sum()==58
     key = links.domain.str.contains(r"(?:^|\.)(?:nju|nuaa)\.edu\.cn$",na=False)
     hosts = links[key].groupby("answer_id").domain.agg(set).to_dict()
     colleges = {"hwxy.nju.edu.cn", "cie.nuaa.edu.cn"}
@@ -43,8 +43,8 @@ def university_pairs(ok, links):
         ("两所高校主域及全部子域",detail.推荐所列两校站点.ne(""),detail.评价所列两校站点.ne("")),
     ]:
         summary.append([scope,x.sum(),y.sum(),(x & y).sum(),(x & ~y).sum(),(~x & y).sum(),(~x & ~y).sum()])
-    assert summary[1][1:]==[1,33,1,0,32,16]
-    assert summary[0][1:]==[0,15,0,0,15,34]
+    assert summary[1][1:]==[3,53,3,0,50,16]
+    assert summary[0][1:]==[0,35,0,0,35,34]
     return detail, pd.DataFrame(summary, columns="站点范围 开放式推荐 指定城市评价 两者均列 仅推荐列出 仅评价列出 均未列出".split())
 
 
@@ -61,7 +61,7 @@ def verify_portal_records(meta,lookup,lists,sites,pages,links):
     pairs = read("06_scores/chapter5/pairs534r.csv")
     base = pairs[pairs.方案.eq("基准")]
     leads = base[["来源权威性加权分差","来源多样性加权分差","来源时新性加权分差"]].gt(0).all(axis=1)
-    assert len(base)==171 and leads.sum()==25 and leads.eq(base.三项均领先.eq("是")).all()
+    assert len(base)==171 and leads.sum()==18 and leads.eq(base.三项均领先.eq("是")).all()
     ok = matched(meta,lookup,lists,sites,pages)
     portals, a = portal_pairs(ok,meta,links)
     nj, b = university_pairs(ok,links)
@@ -76,7 +76,7 @@ def verify_portal_records(meta,lookup,lists,sites,pages,links):
     topics = read("08_discussion/6.4.2/表6-13.csv").备选议题
     table = read(DATA/"表6-14.csv")
     assert topics.tolist()==table.传播议题.tolist() and not table.isna().any().any()
-    print("Portal records: 171 city pairs, 256 portal pairs, 49 education pairs, 4 topics")
+    print("Portal records: 171 city pairs, 387 portal pairs, 69 education pairs, 4 topics")
 
 
 def publisher_shares(meta):
@@ -88,11 +88,11 @@ def publisher_shares(meta):
     assert kind == list(range(1, 15))
     links = read("05_sources/source_codes.csv.gz")
     valid = links[links.included.eq(1) & links.publisher_status.eq("classified")]
-    assert len(valid) == 86390 and valid.publisher_type.isin(kind).all()
+    assert len(valid) == 198199 and valid.publisher_type.isin(kind).all()
     counts = pd.crosstab(valid.answer_id, valid.publisher_type).loc[:, kind]
     counts.columns = labels
     scores = read("05_sources/answer_scores.csv").set_index("answer_id")
-    assert set(counts.index) == set(scores.index[scores.n_diversity.gt(0)]) and len(counts) == 13231
+    assert set(counts.index) == set(scores.index[scores.n_diversity.gt(0)]) and len(counts) == 16533
     scores = scores.loc[counts.index]
     np.testing.assert_array_equal(counts.sum(axis=1), scores.n_diversity)
     shares = counts.div(counts.sum(axis=1), axis=0)
@@ -145,8 +145,8 @@ def compare_publishers(meta):
     detail = pd.concat(grouped, ignore_index=True)[["范围","议题","分组","组别","有效对数"] + labels]
     assert len(summary) == 2 * 9 * 14
     for topic, publisher, size, delta, strict in [
-            ("教育", "教育机构", 1161, 40.02, 39.67), ("旅游", "企业", 1110, 23.85, 26.41),
-            ("国际化", "新闻媒体", 1103, 12.97, 11.07)]:
+            ("教育", "教育机构", 1534, 37.11, 37.26), ("旅游", "企业", 1521, 23.21, 25.45),
+            ("国际化", "新闻媒体", 1481, 12.96, 12.44)]:
         rows = summary[summary.议题.eq(topic) & summary.发布主体.eq(publisher)]
         main = rows.iloc[0]
         assert main.有效对数 == size and main.均值上升城市数 == 19 and main.均值上升系统数 == 4
@@ -159,4 +159,4 @@ def verify_section643(meta, lookup, lists, sites, pages, links):
         pd.testing.assert_frame_equal(data, read(DATA / (name + ".csv")),
                                       check_dtype=False, rtol=0, atol=1e-10)
     verify_portal_records(meta, lookup, lists, sites, pages, links)
-    print("6.4.3 verified: 86,390 classified links, 13,231 answers, 9 topics and 14 publisher types.")
+    print("6.4.3 verified: 198,199 classified links, 16,533 answers, 9 topics and 14 publisher types.")

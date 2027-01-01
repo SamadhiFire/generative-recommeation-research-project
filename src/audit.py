@@ -65,8 +65,15 @@ def adaptation():
 
 def sources():
     x = read("05_sources/source_codes.csv.gz")
-    assert len(x)==124047 and x.included.sum()==93485
+    assert len(x)==272641 and x.included.sum()==203541
+    assert not x.duplicated(["answer_id", "source_no"]).any()
+    assert x[["authority", "publisher_type", "recency"]].count().tolist() == [191399, 198199, 114818]
+    assert x.loc[x.included.eq(0), ["authority","publisher_type","recency"]].isna().all().all()
     a = read("05_sources/answer_scores.csv").set_index("answer_id")
+    meta = sample()
+    eligible = meta.index[meta.task.isin(["Q3","Q4"])]
+    assert a.index.is_unique and set(a.index) == set(eligible) and x.answer_id.isin(eligible).all()
+    np.testing.assert_array_equal(x.groupby("answer_id").included.sum().reindex(a.index, fill_value=0), a.included)
     levels = {1:1.25,2:1.75,3:2.5,4:3.5,5:4.5}
     np.testing.assert_allclose(x.tier.map(levels),x.authority)
     np.testing.assert_allclose(100*np.exp(-.01*x.age_months),x.recency)

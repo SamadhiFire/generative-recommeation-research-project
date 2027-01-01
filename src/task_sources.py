@@ -1,4 +1,4 @@
-"""复核图6-5、表6-6和表6-7。比较对象为独立首答中列出的链接。"""
+"""复核表6-5和南京教育案例。比较对象为独立首答中列出的链接。"""
 import pandas as pd
 from measure import ROOT, read
 
@@ -42,11 +42,11 @@ def matched(meta, lookup, lists, sites, pages):
     n = t[t.城市.eq("南京") & t.需求.str.startswith("EDU")]
     assert (len(n),n.入选位次.gt(0).sum(),n.入选位次.between(1,5).sum())==(96,70,59)
     ok = t[t.入选位次.gt(0) & t.推荐网址数.gt(0) & t.评价网址数.gt(0)]
-    assert (len(ok),ok.同站.sum(),ok.同页.sum())==(5589,1978,580)
+    assert (len(ok),ok.同站.sum(),ok.同页.sum())==(6937,3145,1408)
     return ok
 
 
-def portal_tables(ok, links):
+def portal_tables(ok, links, *, check_local=True):
     display, details = [], []
     for city,(title,host) in PORTALS.items():
         pairs = ok[ok.城市.eq(city)]
@@ -63,6 +63,8 @@ def portal_tables(ok, links):
             if group=="全部":
                 display.append([title,m,f"{a}（{a/m:.1%}）",f"{b}（{b/m:.1%}）",round(100*(b-a)/m,1)])
     rec = pd.DataFrame(details,columns=["城市","站点","范围","配对数","推荐","评价","共用站点","共用该站网址"])
+    if not check_local:
+        return pd.DataFrame(display,columns=["城市门户","配对数","开放式推荐","指定城市评价","覆盖率差值（百分点）"]), rec
     old = read(DATA/"六门户复核.csv")
     pd.testing.assert_frame_equal(rec[rec.范围.ne("前五位")].reset_index(drop=True),old[old.范围.ne("前五位")].reset_index(drop=True))
     return pd.DataFrame(display,columns=["城市门户","配对数","开放式推荐","指定城市评价","覆盖率差值（百分点）"]),rec
@@ -80,8 +82,8 @@ def nanjing(ok, links):
     pd.testing.assert_frame_equal(actual.sort_values(key).reset_index(drop=True),saved.sort_values(key).reset_index(drop=True),check_dtype=False)
     def counts(g):
         return len(g),g.推荐两校主机.ne("").sum(),g.评价两校主机.ne("").sum()
-    assert counts(t)==(49,1,33)
-    assert counts(t[t.入选位次.le(5)])==(45,1,30)
+    assert counts(t)==(69,3,53)
+    assert counts(t[t.入选位次.le(5)])==(58,2,43)
     cases = t[t.推荐编号.isin(["R00074","R14475"])].sort_values(key)
     assert cases.评价编号.tolist()==["R00802","R15203"] and cases.入选位次.eq(3).all()
     assert cases.同页.tolist()==[True,False]
@@ -91,14 +93,14 @@ def nanjing(ok, links):
 def section622(meta,lookup,lists,sites,pages,links):
     ok = matched(meta,lookup,lists,sites,pages)
     table, details = portal_tables(ok,links)
-    return {"表6-6.csv":table,"六门户复核.csv":details,"图6-5.csv":figure_data(),
+    return {"表6-5.csv":table,"六门户复核.csv":details,"图6-5.csv":figure_data(),
             "南京教育案例索引.csv":nanjing(ok,links)}
 
 
 def verify_section622(meta,lookup,lists,sites,pages,links):
     for file,t in section622(meta,lookup,lists,sites,pages,links).items():
         pd.testing.assert_frame_equal(t.reset_index(drop=True),read(DATA/file),check_dtype=False,rtol=1e-10)
-    cases = read(DATA/"表6-7.csv")
+    cases = read(DATA/"南京两校案例.csv")
     assert cases.提问任务.tolist()==["开放式推荐","指定城市评价"]*2
     assert cases.iloc[:,0].str.split().str[0].tolist()==["ChatGPT"]*2+["DeepSeek"]*2
-    print("6.2.2: 18,240 task pairs, 336 lists, six portals and Nanjing education cases verified")
+    print("6.2.2: 18,240 task pairs, six portals and Nanjing education cases verified")

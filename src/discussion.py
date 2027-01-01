@@ -59,8 +59,8 @@ def compare():
         assert h==len(sites[i]&sites[j]) and u==len(pages[i]&pages[j])
     assert pairs["前五同序"].sum()==67
     strict = read(X/"6.2.1/前五同序逐对复核.csv")
-    assert len(strict)==37 and strict["前五均有序且占满"].all() and strict["均有链接"].all()
-    assert strict["同站"].sum()==4 and strict["同页"].sum()==0
+    assert len(strict)==54 and strict["前五均有序且占满"].all() and strict["均有链接"].all()
+    assert strict["同站"].sum()==13 and strict["同页"].sum()==5
     assert set(zip(strict.回答甲,strict.回答乙)) <= set(zip(pairs.回答甲,pairs.回答乙))
     verify_section621(meta, ranks, pairs, links)
     print("Source comparisons:",len(pairs))
@@ -86,7 +86,7 @@ def compare():
     for q,i,label in groups:
         n_groups[q,i] += 1
     groups = {k:v for k,v in groups.items() if n_groups[k[:2]]==3}
-    assert len(groups)==(41+295)*3
+    assert len(groups)==(57+441)*3
     for q,i,_,label,*counts in read(X/"6.2.2/按回答分组复核.csv").itertuples(index=False,name=None):
         np.testing.assert_array_equal(groups.pop((q,i,label),np.zeros(3)),counts)
     assert not groups

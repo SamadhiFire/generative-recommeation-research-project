@@ -48,10 +48,10 @@ def match_answers(q, ranks, pairs, links):
         label = SAME if same else REORDER if set(order[i]) == set(order[j]) else OTHER
         details.append([by_id[i], i, j, label, h, u])
     df = pd.DataFrame(details, columns=["提问","回答甲","回答乙","前五位比较","共用站点数","共用网址数"])
-    assert linked == 1401 and len(df) == 454 and df.提问.nunique() == 92
-    assert df.前五位比较.value_counts().to_dict() == {SAME:37, REORDER:87, OTHER:330}
+    assert linked == 2312 and len(df) == 839 and df.提问.nunique() == 102
+    assert df.前五位比较.value_counts().to_dict() == {SAME:54, REORDER:173, OTHER:612}
     common = df.groupby("提问").前五位比较.transform("nunique").eq(3)
-    assert df[common].提问.nunique() == 10 and common.sum() == 89 and not df.loc[common,"共用网址数"].any()
+    assert df[common].提问.nunique() == 18 and common.sum() == 203 and df.loc[common,"共用网址数"].gt(0).sum() == 14
     out = {"统计项目":["回答对数（对）","提问情境数（种）","无共同站点（对）","仅共用站点（对）",
                        "共用网页（对）","共用站点比例","共用网页比例"]}
     for name,t in [(SAME,df[df.前五位比较.eq(SAME)]), (REORDER,df[df.前五位比较.eq(REORDER)]),
@@ -78,18 +78,19 @@ def check_figure(q, links):
     assert leaders == set(links.loc[links.domain.isin(frame.index[:-1]), "site_id"])
     portal = grouped[grouped.domain.eq("english.shanghai.gov.cn")]
     econ,cult = [set(portal[portal.issue.eq(x)].page_id) for x in ["ECON","CULT"]]
-    assert len(econ)==18 and len(cult)==27 and not econ & cult
+    assert len(econ)==23 and len(cult)==37 and not econ & cult
     cycling = grouped[grouped.domain.eq("itdp.org")]
-    assert cycling.issue.eq("SAFE").all() and cycling.groupby("page_id").answer_id.nunique().max()==11
+    assert cycling.issue.eq("SAFE").all() and cycling.groupby("page_id").answer_id.nunique().max()==20
 
 
-def section621(meta, ranks, pairs, links):
+def section621(meta, ranks, pairs, links, *, check_local=True):
     q = meta[meta.task.isin(["Q1","Q2"])]
     t = links[links.answer_id.isin(q.index)]
-    assert len(q)==960 and len(t)==5486 and not t.duplicated(["answer_id","page_id"]).any()
+    assert len(q)==960 and len(t)==13746 and not t.duplicated(["answer_id","page_id"]).any()
     full = coverage(q,t)
     tab, df, order = match_answers(q,ranks,pairs,t)
-    check_figure(q,t)
+    if check_local:
+        check_figure(q,t)
     cases = []
     for i,topic in [("R00057","城市更新范围"), ("R00064","人才净流入占比"), ("R00060","临港国际学生创业支持")]:
         assert q.at[i,"question_id"]=="P0008"
@@ -98,11 +99,11 @@ def section621(meta, ranks, pairs, links):
     assert order["R00057"] == order["R00064"] and order["R00060"][:4] == order["R00057"][:4]
     assert len({r[3] for r in cases})==3
     case = pd.DataFrame(cases,columns=["回答编号","系统","前五位","上海市政府英文门户网页编号","对照内容"])
-    return {"表6-4.csv":full.iloc[:,:4], "链接统计明细.csv":full, "表6-5.csv":tab,
+    return {"开放式链接覆盖.csv":full.iloc[:,:4], "链接统计明细.csv":full, "表6-4.csv":tab,
             "前五位与信源重合逐对复核.csv":df, "上海经济发展推荐对照.csv":case}
 
 
 def verify_section621(meta, ranks, pairs, links):
     for name,frame in section621(meta,ranks,pairs,links).items():
         pd.testing.assert_frame_equal(frame.astype(str),read(DATA/name).astype(str))
-    print("6.2.1: 960 answers, 454 eligible pairs, Shanghai case and Figure 6-4 verified")
+    print("6.2.1: 960 answers, 839 eligible pairs, Shanghai case and Table 6-4 verified")
