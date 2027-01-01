@@ -19,7 +19,7 @@ def figure_data():
     assert not groups.duplicated(["推荐编号","位次组"]).any()
     assert groups.groupby("推荐编号").size().eq(3).all() and groups.城市数.gt(0).all()
     rows = []
-    for task, label in [("Q3", "整体推荐"), ("Q4", "具体需求推荐")]:
+    for task, label in [("Q3", "整体推荐"), ("Q4", "分维度推荐")]:
         for pos in ["前五位","第六位及以后","未入选"]:
             g = groups[groups.任务.eq(task) & groups.位次组.eq(pos)]
             rows.append([label,len(g),pos,g.城市数.sum(),(g.同站城市数/g.城市数).mean(),

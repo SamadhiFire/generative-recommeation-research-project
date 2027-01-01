@@ -57,7 +57,7 @@ def diagnostics():
         diff = left.rank(ascending=False, method="min")-right.rank(ascending=False, method="min")
         tests.append([name, field, left.rank().corr(right.rank()), int(diff.abs().max())])
     def compare(name, r, cities, whole):
-        # 剔除特殊名单后，每类任务按实际保留回答等权，整体与指定需求各占一半。
+        # 剔除特殊名单后，每类任务按实际保留回答等权，整体推荐与分维度推荐各占一半。
         df = pd.DataFrame({"city":cities,"整体":whole, "优先推荐率":100*r.between(1,5),
                            "推荐位次":1/np.log2(1+r.replace(0,np.inf))})
         scores = df.groupby(["city","整体"]).mean().groupby(level=0).mean()

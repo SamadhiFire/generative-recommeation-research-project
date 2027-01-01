@@ -140,7 +140,7 @@ def compare_publishers(meta):
                 tab.insert(0, "有效对数", blocks.size())
                 grouped.append(tab.rename_axis("组别").reset_index().assign(范围=scope, 议题=topic, 分组=tag))
     summary = pd.DataFrame(results, columns=(
-        "范围 议题 发布主体 有效对数 整体评价均值（%） 指定需求评价均值（%） 平均差（百分点） "
+        "范围 议题 发布主体 有效对数 整体评价均值（%） 分维度评价均值（%） 平均差（百分点） "
         "上升对数 下降对数 持平对数 均值上升城市数 可比较城市数 均值上升系统数 可比较系统数").split())
     detail = pd.concat(grouped, ignore_index=True)[["范围","议题","分组","组别","有效对数"] + labels]
     assert len(summary) == 2 * 9 * 14

@@ -50,7 +50,7 @@ def verify_example_records(meta):
 
 
 def topic_evidence(meta):
-    """按原采集标记匹配整体与具体需求推荐。系统和受众分别汇总，不解读为交叉组一致。"""
+    """按原采集标记匹配整体推荐与分维度推荐。系统和受众分别汇总，不解读为交叉组一致。"""
     from demand import FIXED, TASKS
     q = meta[meta.task.isin(["Q1", "Q2"])].copy()
     q["需求"] = q.dimension.str.split(" ").str[0].map(TASKS)

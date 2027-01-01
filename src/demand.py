@@ -88,7 +88,7 @@ def section612(meta, ranks):
     summary = summary.sort_values(["净增", "需求前五次数"], ascending=False).reset_index()
     table = top.iloc[:, 2:9].copy()
     table.insert(0, "城市与需求", top.城市 + "·" + top.需求)
-    table.columns = ["城市与需求", "整体推荐进入前五", "具体需求进入前五", "两题均在前五",
+    table.columns = ["城市与需求", "整体推荐进入前五", "分维度推荐进入前五", "两题均在前五",
                      "从名单外进入前五", "从后位进入前五", "退出前五", "净增次数"]
     case = positions.loc[["R11201", "R11233", "R11249"], ["成都", "厦门"]]
     assert q.loc[case.index, key].drop_duplicates().shape[0] == 1

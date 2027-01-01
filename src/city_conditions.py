@@ -8,7 +8,7 @@ KEY = ["answer_id", "unit_id"]
 
 
 def explanation_comparison(meta, votes):
-    """分别统计已回应需求的首答和长度相近的配对。每份整体评价可对应九份具体需求评价。"""
+    """分别统计已回应需求的首答和长度相近的配对。每份整体评价可对应九份分维度评价。"""
     q = meta[meta.task.isin(["Q3", "Q4"]) & ~meta.audience.str.startswith("通用")]
     by_answer = votes.groupby("answer_id")
     x = by_answer[["need", "bridge", "risk"]].any()
@@ -30,7 +30,7 @@ def explanation_comparison(meta, votes):
     for kind, a, b in [("按回答统计", whole.loc[whole.need, "neither"], specific.loc[specific.need, "neither"]),
                         ("双方均回应需求的配对", both.neither_3, both.neither_4),
                         ("其中有效语义单元数相差不超过5个", close.neither_3, close.neither_4)]:
-        for task, mask in [("整体评价", a), ("具体需求评价", b)]:
+        for task, mask in [("整体评价", a), ("分维度评价", b)]:
             rows.append([kind, task, len(mask), int(mask.sum()), round(100 * mask.mean(), 2)])
     result = pd.DataFrame(rows, columns=["比较范围", "任务", "回应需求的回答数或配对数",
                                          "参照与提示均未出现的次数", "占比（%）"])

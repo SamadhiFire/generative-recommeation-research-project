@@ -1,4 +1,4 @@
-"""复算第6.1.1节的同题跨系统比较，限定于具体需求推荐中的样本城市。"""
+"""复算第6.1.1节的同题跨系统比较，限定于分维度推荐中的样本城市。"""
 from itertools import combinations, product
 
 import numpy as np
